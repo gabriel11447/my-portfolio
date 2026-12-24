@@ -13,18 +13,18 @@ export const careerStops: CareerStop[] = [
     body: "São Paulo State University, Brazil.",
   },
   {
-    when: "Until 2020",
-    title: "iCampus, at InfoJr",
-    body: "UNESP's junior enterprise, where we built the campus app. I learned React Native there, moving it from class to functional components.",
+    when: "2019 to 2020",
+    title: "Info Jr.",
+    body: "The junior enterprise at UNESP. I worked on iCampus, the campus app, and learned React Native while we moved it from class to function components.",
   },
   {
     when: "2020 to 2021",
-    title: "Internship at PECEGE",
-    body: "Worked on Move, the app for the ESALQ MBA.",
+    title: "Internship at Pecege",
+    body: "Move, the app for the ESALQ MBA, including a second version designed to work fully with screen readers.",
   },
   {
     when: "2021 to 2022",
-    title: "CodeXTeam",
+    title: "CodeXteam",
     body: "The first generation of the driver and rider apps for The Drivers Cooperative, in React Native.",
   },
   {

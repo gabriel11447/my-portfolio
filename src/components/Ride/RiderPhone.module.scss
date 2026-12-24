@@ -1,0 +1,205 @@
+.phone {
+  width: 100%;
+  max-width: 264px;
+  padding: 8px;
+  border-radius: 42px;
+  background: #05081f;
+  box-shadow:
+    inset 0 0 0 1.5px #4a5796,
+    0 24px 50px rgb(4 7 30 / 0.5);
+}
+
+.whose {
+  display: none;
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  aspect-ratio: 248 / 500;
+  padding: 12px 8px 10px;
+  border-radius: 34px;
+  background:
+    radial-gradient(120% 60% at 80% 100%, #e51c44, transparent 70%),
+    linear-gradient(#4db4d8, #2b44d8 60%, #1f31a6);
+  overflow: hidden;
+}
+
+.island {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  min-width: 138px;
+  padding: 7px 14px 6px 12px;
+  border-radius: 20px;
+  background: #000;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.clock {
+  margin-top: 20px;
+  font-size: 4.25rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.activity {
+  width: 100%;
+  margin-top: auto;
+  padding: 14px 14px 16px;
+  border-radius: 24px;
+  background: #0b1034;
+  color: #fff;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 3.5em;
+}
+
+.title {
+  font-size: 1.0625rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.detail {
+  margin-top: 2px;
+  font-size: 0.875rem;
+  line-height: 1.3;
+  color: #c3cbea;
+}
+
+.eta {
+  flex: none;
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1;
+  text-align: right;
+
+  span {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #c3cbea;
+  }
+}
+
+.track {
+  position: relative;
+  height: 6px;
+  margin: 18px 14px 6px;
+  border-radius: 3px;
+  background: #3a4685;
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #fff;
+  transform: scaleX(var(--at));
+  transform-origin: left;
+}
+
+.car {
+  --cut: #0b1034;
+
+  position: absolute;
+  top: 50%;
+  left: calc(var(--at) * 100%);
+  padding: 0 3px;
+  background: #0b1034;
+  transform: translate(-50%, -58%);
+}
+
+.track[data-searching="true"] {
+  .car {
+    display: none;
+  }
+
+  .fill {
+    width: 34%;
+    transform: none;
+    animation: search 1.6s ease-in-out infinite alternate;
+  }
+}
+
+.stars {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+
+  svg {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+  }
+}
+
+// On a phone there is no room for a second phone. Only the Live Activity stays,
+// right above the driver's screen, so the visitor sees it react.
+@media (max-width: 640px) {
+  .phone {
+    max-width: 320px;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .whose {
+    display: block;
+    margin-bottom: 8px;
+    text-align: center;
+    font-size: 0.9375rem;
+    color: #c8d2f2;
+  }
+
+  .screen {
+    aspect-ratio: auto;
+    padding: 0;
+    border-radius: 24px;
+    background: none;
+  }
+
+  .island,
+  .clock {
+    display: none;
+  }
+
+  .activity {
+    background: #000;
+  }
+
+  .car {
+    --cut: #000;
+
+    background: #000;
+  }
+
+  .head {
+    min-height: 2.9em;
+  }
+
+  .track {
+    margin-top: 10px;
+  }
+}
+
+@keyframes search {
+  to {
+    left: 66%;
+  }
+}

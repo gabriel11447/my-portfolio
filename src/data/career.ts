@@ -33,7 +33,7 @@ export const careerStops: CareerStop[] = [
     body: "A part-time contract on a crypto wallet app, in React Native and TypeScript, for storing and trading NFTs.",
   },
   {
-    when: "Late 2022",
+    when: "Dec 2022",
     title: "Driver Systems",
     body: "Joined to help rebuild the whole platform, starting with the rider app: booking, payments and live tracking.",
     figure: "725",

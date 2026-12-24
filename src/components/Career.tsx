@@ -7,9 +7,9 @@ export default function Career() {
       <div className="wrap">
         <h2 id="career-title">The route so far</h2>
         <p className="lede">
-          I have been building with React Native since 2019. At Driver Systems, since late 2022, I
-          have made 3,464 commits and opened 311 pull requests, and I am the top contributor on all
-          five apps I work on.
+          I have been building with React Native since 2019. I joined Driver Systems in December
+          2022, where I have made 3,464 commits and opened 311 pull requests, and I am the top
+          contributor on all five apps I work on.
         </p>
 
         <ol className={styles.route}>

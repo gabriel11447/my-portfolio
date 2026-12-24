@@ -2,6 +2,8 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 import Career from "@/components/Career";
 import HeroCity from "@/components/HeroCity";
 import Island from "@/components/Island";
+import Islands from "@/components/Islands";
+import PadWork from "@/components/PadWork";
 import Projects from "@/components/Projects";
 import Reach from "@/components/Reach";
 import Ride from "@/components/Ride";
@@ -49,7 +51,9 @@ export default function Home() {
         <Reach />
         <Career />
         <Projects />
+        <PadWork />
         <WhosThat />
+        <Islands />
       </main>
 
       <footer id="contact" className={`band ${styles.contact}`}>

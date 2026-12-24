@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import { polygon, projection } from "@/lib/iso";
 import { roundedPath, type Point } from "@/lib/polyline";
 import styles from "./HeroCity.module.scss";
 
@@ -35,12 +36,7 @@ const PAINTED: Record<string, "red" | "blue"> = {
 const SIZE = PLAN.length * PITCH;
 const road = (index: number) => index * PITCH - ROAD / 2;
 
-function iso(x: number, y: number, z = 0): Point {
-  return [(x - y) * 0.866 * SCALE, (x + y) * 0.5 * SCALE - z * SCALE];
-}
-
-const polygon = (...points: Point[]) =>
-  points.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+const iso = projection(SCALE);
 
 const ROUTE: Point[] = [
   iso(road(1), SIZE + 0.1),

@@ -2,13 +2,15 @@ export const surfaces = ["Rider app", "Driver app", "Dispatch", "Backend"] as co
 
 export type Surface = (typeof surfaces)[number];
 
+export type Art = "private-number" | "shared-trip" | "lock-screen";
+
 export interface Shipped {
   when: string;
   title: string;
   body: string;
   surfaces: Surface[];
-  /** Shown large, at the top of the list. */
-  hot?: boolean;
+  /** Shown large at the top of the list, with this picture. */
+  art?: Art;
 }
 
 /**
@@ -21,21 +23,21 @@ export const shipped: Shipped[] = [
     title: "Calls and texts that keep your number private",
     body: "Riders and drivers reach each other through a proxy number, so neither one sees the other's. I built it into both apps and worked on the database, the API and the service behind it.",
     surfaces: ["Rider app", "Driver app", "Backend"],
-    hot: true,
+    art: "private-number",
   },
   {
     when: "Dec 2026",
     title: "Share My Trip",
     body: "A link that lets family follow the ride live, with an ETA for each stop and no app to install.",
     surfaces: ["Rider app", "Dispatch"],
-    hot: true,
+    art: "shared-trip",
   },
   {
     when: "Nov 2026",
     title: "Your trip on the lock screen",
     body: "An iOS Live Activity shows the driver, the car and the ETA on the lock screen and in the Dynamic Island. The trip keeps updating with the phone in your pocket.",
     surfaces: ["Rider app"],
-    hot: true,
+    art: "lock-screen",
   },
   {
     when: "Dec 2026",

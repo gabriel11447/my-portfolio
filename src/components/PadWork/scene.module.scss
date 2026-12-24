@@ -1,0 +1,416 @@
+// A fight poster in few inks: the trainer is printed in blues, you in reds.
+.scene {
+  --blue-1: #aebcf4;
+  --blue-2: #7488de;
+  --blue-3: #3a50c8;
+  --blue-4: #243189;
+  --blue-5: #131c5c;
+  --red-1: #ff8fa3;
+  --red-2: #e51c44;
+  --red-3: #a50f30;
+  --flesh: #d58b78;
+  --flesh-shade: #b9695a;
+
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  user-select: none;
+}
+
+.crowd {
+  fill: #101a56;
+}
+
+.canvas {
+  fill: #18237a;
+}
+
+.apron,
+.red,
+.white,
+.blue {
+  fill: none;
+  stroke: #2b3aa6;
+  stroke-width: 3;
+}
+
+.red,
+.white,
+.blue {
+  stroke-width: 9;
+}
+
+.red {
+  stroke: #c21a3e;
+}
+
+.white {
+  stroke: #c9d3f3;
+}
+
+.blue {
+  stroke: #3f56e0;
+}
+
+.post {
+  fill: #5567c4;
+}
+
+.cornerPad {
+  fill: #e51c44;
+}
+
+.cornerShade {
+  fill: #a50f30;
+}
+
+.beam {
+  mix-blend-mode: screen;
+  opacity: 0.55;
+}
+
+.pool {
+  fill: #6f86ff;
+  opacity: 0.22;
+}
+
+// The trainer -----------------------------------------------------------------
+
+.lean {
+  transform-origin: 350px 560px;
+  transition: transform 0.16s ease-out;
+}
+
+.breathe {
+  animation: breathe 2.6s ease-in-out infinite alternate;
+}
+
+.limb {
+  transition: transform 0.16s cubic-bezier(0.3, 1.3, 0.6, 1);
+}
+
+.skin {
+  fill: var(--blue-1);
+}
+
+.skinShade {
+  fill: var(--blue-2);
+}
+
+.hair {
+  fill: #0a103c;
+}
+
+.eye {
+  fill: #0a103c;
+}
+
+.eyeWhite {
+  fill: #fff;
+}
+
+.brow,
+.nose,
+.mouth {
+  fill: none;
+  stroke: #0a103c;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.brow {
+  stroke-width: 7;
+}
+
+.nose {
+  stroke: var(--blue-3);
+  stroke-width: 4;
+}
+
+.mouth {
+  stroke-width: 4;
+}
+
+.vest {
+  fill: var(--blue-3);
+}
+
+.vestShade {
+  fill: var(--blue-4);
+}
+
+.vestTrim {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 6;
+}
+
+.shorts {
+  fill: #2b44d8;
+}
+
+.shortsShade {
+  fill: var(--blue-4);
+}
+
+.shortsTrim {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 9;
+}
+
+.waistband {
+  fill: #fff;
+}
+
+.shortsText {
+  fill: #fff;
+  font-family: var(--font-kanit), sans-serif;
+  font-size: 46px;
+  font-weight: 800;
+  text-anchor: middle;
+}
+
+.pad,
+.belly {
+  fill: #fff;
+}
+
+.padSide,
+.bellySide {
+  fill: #b4c0e6;
+}
+
+.padSeam {
+  fill: none;
+  stroke: #d2daf1;
+  stroke-width: 5;
+}
+
+.mark {
+  fill: var(--red-2);
+}
+
+.markCore {
+  fill: #fff;
+}
+
+// You ---------------------------------------------------------------------------
+
+.ready {
+  animation: ready 0.9s ease-in-out infinite alternate;
+}
+
+.away {
+  visibility: hidden;
+}
+
+.glove {
+  fill: var(--red-2);
+}
+
+.gloveShade {
+  fill: var(--red-3);
+}
+
+.gloveThumb {
+  fill: #f4486a;
+}
+
+.gloveShine {
+  fill: none;
+  stroke: var(--red-1);
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+
+.cuff {
+  fill: #fff;
+}
+
+.cuffShade {
+  fill: #ccd5ef;
+}
+
+.cuffBand {
+  stroke: var(--red-2);
+  stroke-width: 12;
+}
+
+.flesh {
+  fill: var(--flesh);
+}
+
+.arm,
+.leg {
+  fill: none;
+  stroke: var(--flesh);
+  stroke-width: 74;
+  stroke-linejoin: round;
+}
+
+.leg {
+  stroke: var(--flesh-shade);
+  stroke-width: 112;
+}
+
+.guard {
+  fill: none;
+  stroke: var(--red-2);
+  stroke-width: 88;
+  stroke-linejoin: round;
+}
+
+.shine {
+  fill: none;
+  stroke: var(--red-1);
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+
+.gear,
+.trunks {
+  fill: var(--red-2);
+}
+
+.gearShade {
+  fill: var(--red-3);
+}
+
+.panel {
+  fill: #fff;
+}
+
+.trunks {
+  fill: var(--red-3);
+}
+
+.trim,
+.trunksTrim {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 11;
+}
+
+.swing {
+  animation: swing 0.38s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+// What lands --------------------------------------------------------------------
+
+.ring {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 7;
+  vector-effect: non-scaling-stroke;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: close var(--window) linear both;
+}
+
+.burst {
+  transform-box: fill-box;
+  transform-origin: center;
+  fill: #fff;
+  animation: burst 0.36s ease-out both;
+}
+
+.burst[data-clean="true"] {
+  fill: #ffc94d;
+}
+
+// With motion reduced a strike is a still picture, so it goes when its turn does.
+@media (prefers-reduced-motion: reduce) {
+  .landed[data-now="false"] {
+    display: none;
+  }
+
+  // The ring is the only sign of the time left, so it still closes, in steps.
+  .ring {
+    animation: close var(--window) steps(4) both !important;
+  }
+}
+
+.jolt {
+  animation: jolt 0.24s ease-out;
+}
+
+.tap {
+  transform-origin: 350px 400px;
+  animation: tap 0.34s ease-out;
+}
+
+@keyframes breathe {
+  to {
+    transform: translateY(5px);
+  }
+}
+
+@keyframes ready {
+  from {
+    transform: translateY(-4px);
+  }
+  to {
+    transform: translateY(7px);
+  }
+}
+
+@keyframes swing {
+  0% {
+    transform: translate(var(--x), var(--y));
+  }
+  26%,
+  48% {
+    transform: none;
+  }
+  100% {
+    transform: translate(var(--x), var(--y));
+    visibility: hidden;
+  }
+}
+
+@keyframes close {
+  from {
+    transform: scale(3.1);
+    opacity: 0.45;
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+    stroke: #ff5a78;
+  }
+}
+
+@keyframes burst {
+  0%,
+  18% {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+  26% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.25) rotate(14deg);
+    opacity: 0;
+  }
+}
+
+@keyframes jolt {
+  30% {
+    transform: translate(3px, -7px);
+  }
+  60% {
+    transform: translate(-3px, 3px);
+  }
+}
+
+@keyframes tap {
+  40% {
+    transform: scale(1.09);
+  }
+}

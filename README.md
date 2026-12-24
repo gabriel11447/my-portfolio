@@ -53,7 +53,8 @@ for each language.
   animations. Browsers without them show the finished picture.
 - **Popping text.** Give an element `ref={pop}` from `src/lib/pop.ts` and it pops in when it gets on screen and
   out when it leaves. Headings also take `data-words` and a `Words` inside, so they pop word by word.
-- **The trainer's voice.** Five short clips in `public/sounds`, played as each strike is called.
+- **The trainer's voice.** Three takes of each strike in `public/sounds`, shouted as it is called and never the
+  same one twice in a row. To use a real trainer, record over those files.
 
 ## Accessibility
 
@@ -74,6 +75,6 @@ Next.js, React, TypeScript and Sass. No UI or animation libraries: the city, the
 phones, the ring and the trainer are SVG and CSS.
 
 The trainer's voice was generated with [PyThaiTTS](https://github.com/PyThaiNLP/PyThaiTTS) by PyThaiNLP
-(Apache License 2.0), then lowered and shortened.
+(Apache License 2.0), then deepened and given the echo of a gym.
 
 Pokémon and League of Legends belong to their owners. This is a personal site with no affiliation.

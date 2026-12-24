@@ -132,6 +132,7 @@
     width: 34%;
     transform: none;
     animation: search 1.6s ease-in-out infinite alternate;
+    animation-play-state: var(--loops, running);
   }
 }
 

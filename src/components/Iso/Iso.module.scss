@@ -1,0 +1,77 @@
+.shade {
+  fill: var(--shade);
+}
+
+.trunk {
+  fill: #74482a;
+}
+
+.tree {
+  fill: var(--tree);
+}
+
+.treeLit {
+  fill: var(--tree-lit);
+}
+
+// Boxes: a tone sets three inks, one per visible face.
+.top {
+  fill: var(--top);
+}
+
+.lit {
+  fill: var(--lit);
+}
+
+.dark {
+  fill: var(--dark);
+}
+
+.plain {
+  --top: var(--roof);
+  --lit: var(--wall-lit);
+  --dark: var(--wall-dark);
+}
+
+.red {
+  --top: #ff5a78;
+  --lit: #e51c44;
+  --dark: #b01234;
+}
+
+.blue {
+  --top: #5b70ef;
+  --lit: #2b44d8;
+  --dark: #1f31a6;
+}
+
+.navy {
+  --top: #3a478f;
+  --lit: #1d2766;
+  --dark: #0e1647;
+
+  // Navy on a navy island would disappear.
+  @media (prefers-color-scheme: dark) {
+    --top: #c3cdf0;
+    --lit: #93a2da;
+    --dark: #6b7cc0;
+  }
+}
+
+.stone {
+  --top: #cbd3e2;
+  --lit: #a9b4c9;
+  --dark: #7f8ca8;
+}
+
+.wood {
+  --top: #f0c48c;
+  --lit: #dda566;
+  --dark: #b77f43;
+}
+
+.gold {
+  --top: #ffdf91;
+  --lit: #ffc94d;
+  --dark: #dd9d1c;
+}

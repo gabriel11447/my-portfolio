@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { shipped, surfaces, type Surface } from "@/data/shipped";
+import Picture from "./art";
 import styles from "./Shipped.module.scss";
 
 const filters = ["Everything", ...surfaces] as const;
@@ -9,8 +10,8 @@ const filters = ["Everything", ...surfaces] as const;
 export default function Shipped() {
   const [filter, setFilter] = useState<Surface | "Everything">("Everything");
   const items = shipped.filter((item) => filter === "Everything" || item.surfaces.includes(filter));
-  const hot = items.filter((item) => item.hot);
-  const rest = items.filter((item) => !item.hot);
+  const hot = items.filter((item) => item.art);
+  const rest = items.filter((item) => !item.art);
 
   return (
     <section id="shipped" className="band" aria-labelledby="shipped-title">
@@ -35,6 +36,7 @@ export default function Shipped() {
           <ul className={styles.hot} data-count={hot.length}>
             {hot.map((item) => (
               <li key={item.title}>
+                {item.art && <Picture of={item.art} />}
                 <h3>{item.title}</h3>
                 <p>{item.body}</p>
                 <Meta when={item.when} on={item.surfaces} />

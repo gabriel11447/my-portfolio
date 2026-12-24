@@ -1,0 +1,159 @@
+.art {
+  display: block;
+  width: 100%;
+  height: auto;
+  view-timeline: --card block;
+
+  text {
+    text-anchor: middle;
+    font-weight: 700;
+  }
+}
+
+.panel {
+  fill: #0e1647;
+  opacity: 0.22;
+}
+
+.wire {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-dasharray: 1 9;
+  stroke-linecap: round;
+}
+
+.message {
+  fill: #ffc94d;
+  offset-distance: 12%;
+  offset-rotate: 0deg;
+}
+
+.number {
+  font-size: 21px;
+  fill: #0e1647;
+}
+
+.hidden {
+  font-size: 15px;
+  fill: #fff;
+}
+
+// The route still to go, and the part of it already driven.
+.ahead,
+.behind,
+.track,
+.done {
+  fill: none;
+  stroke: #2b44d8;
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.behind {
+  stroke: #9aa8dc;
+}
+
+.track {
+  stroke: #dde3f0;
+}
+
+.behind,
+.done {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 0.4;
+}
+
+.car {
+  offset-distance: 60%;
+}
+
+.live {
+  font-size: 15px;
+  fill: #fff;
+
+  .art & {
+    text-anchor: start;
+  }
+}
+
+.eta {
+  font-size: 15px;
+  fill: #fff;
+}
+
+.island {
+  font-size: 14px;
+  fill: #fff;
+
+  .art & {
+    text-anchor: end;
+  }
+}
+
+.clock {
+  font-size: 46px;
+  fill: #fff;
+}
+
+.who {
+  font-size: 16px;
+  fill: #0e1647;
+
+  .art & {
+    text-anchor: start;
+  }
+}
+
+.plate {
+  font-size: 13px;
+  fill: #46517f;
+
+  .art & {
+    text-anchor: end;
+    font-weight: 400;
+  }
+}
+
+// Scrolling drives them, so nothing moves while someone is reading.
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .message,
+    .car,
+    .behind,
+    .done {
+      animation: ride linear both;
+      animation-timeline: --card;
+      animation-range: cover 22% cover 80%;
+    }
+
+    .behind,
+    .done {
+      animation-name: draw;
+    }
+
+    // Quicker than the cars, so it has come out from behind the number by the
+    // time the card is being read.
+    .message {
+      animation-range: cover 12% cover 64%;
+    }
+  }
+}
+
+@keyframes ride {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

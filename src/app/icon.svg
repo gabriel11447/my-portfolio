@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- A G drawn as a route through straight streets, ending at a stop. Edges sit on
+       even units, so they stay sharp at 16 pixels. -->
+  <rect width="32" height="32" rx="8" fill="#8fd4ec"/>
+  <path d="M24 8H13A5 5 0 0 0 8 13V19A5 5 0 0 0 13 24H21A3 3 0 0 0 24 21V16H18" fill="none" stroke="#0e1647" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="16" cy="16" r="4" fill="#e51c44"/>
+</svg>

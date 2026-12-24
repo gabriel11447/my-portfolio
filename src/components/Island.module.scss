@@ -1,0 +1,141 @@
+// Black in both themes, like the hardware it borrows from.
+.island {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  z-index: 20;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  padding: 4px 10px 10px;
+  border-radius: 26px;
+  background: #000;
+  color: #fff;
+  transform: translateX(-50%);
+}
+
+.toggle {
+  display: none;
+}
+
+.stops {
+  display: flex;
+
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 6px 14px 2px;
+    border-radius: 20px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: #b9c0d9;
+    transition: color 0.15s;
+
+    &:hover,
+    &[aria-current] {
+      color: #fff;
+    }
+  }
+
+  :focus-visible {
+    outline-color: #fff;
+    outline-offset: -3px;
+  }
+}
+
+.track {
+  position: absolute;
+  right: 24px;
+  bottom: 8px;
+  left: 24px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(var(--red), var(--red)) 0 0 / calc(var(--progress, 0) * 100%) 100%
+    no-repeat #3a3f55;
+}
+
+.puck {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--progress, 0) * 100%);
+  width: 11px;
+  height: 11px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: var(--red);
+  transform: translate(-50%, -50%);
+}
+
+@media (max-width: 860px) {
+  .island {
+    width: min(340px, calc(100vw - 32px));
+    padding: 0 8px 8px;
+  }
+
+  .toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 46px;
+    padding: 6px 10px 2px;
+    border: 0;
+    border-radius: 24px;
+    background: none;
+    text-align: left;
+    font-size: 0.9375rem;
+
+    &:focus-visible {
+      outline-color: #fff;
+      outline-offset: -3px;
+    }
+  }
+
+  .dot {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    margin-top: -4px;
+    border-radius: 50%;
+    background: var(--red);
+  }
+
+  .label {
+    flex: 1;
+    overflow: hidden;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .left {
+    flex: none;
+    font-size: 0.875rem;
+    color: #b9c0d9;
+  }
+
+  .stops {
+    display: none;
+    flex-direction: column;
+    padding: 4px 0 10px;
+
+    a {
+      min-height: 46px;
+      padding-inline: 30px 12px;
+      font-size: 1.0625rem;
+    }
+  }
+
+  .island[data-open="true"] .stops {
+    display: flex;
+    animation: open 0.22s ease-out;
+  }
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}

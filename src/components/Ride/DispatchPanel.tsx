@@ -1,4 +1,5 @@
 import { steps } from "@/data/ride";
+import { useCopy } from "@/i18n";
 import styles from "./DispatchPanel.module.scss";
 import Streets from "./Streets";
 import type { Car } from "./useCar";
@@ -12,14 +13,20 @@ const OTHERS = [
 ];
 
 export default function DispatchPanel({ index, car }: { index: number; car: Car }) {
+  const { ride: words } = useCopy();
   const [x, y] = car.position;
+  const last = steps.length - 1;
 
   return (
     <div className={styles.window}>
       <div className={styles.bar}>
-        <strong>Trip #1047</strong>
-        <span className={styles.badge} data-done={index === steps.length - 1}>
-          {index === 0 ? "Dispatching" : index === steps.length - 1 ? "Complete" : "Active"}
+        <strong>{words.trip}</strong>
+        <span className={styles.badge} data-done={index === last}>
+          {index === 0
+            ? words.status.waiting
+            : index === last
+              ? words.status.done
+              : words.status.active}
         </span>
       </div>
       <svg className={styles.map} viewBox="-20 28 520 372" aria-hidden="true">
@@ -35,12 +42,18 @@ export default function DispatchPanel({ index, car }: { index: number; car: Car 
         </g>
       </svg>
       <ol className={styles.log}>
-        {steps.map((step, i) => (
-          <li key={step.log} data-state={i === index ? "now" : i < index ? "past" : "next"}>
-            <time>{i <= index ? step.clock : ""}</time>
-            <span>{step.log}</span>
-          </li>
-        ))}
+        {steps.map((step, i) => {
+          const state = i === index ? "now" : i < index ? "past" : "next";
+          return (
+            <li key={step.clock} data-state={state} aria-current={i === index ? "step" : undefined}>
+              <time>{i <= index ? step.clock : ""}</time>
+              <span>
+                {words.steps[i].log}
+                <span className="srOnly">. {words.log[state]}.</span>
+              </span>
+            </li>
+          );
+        })}
       </ol>
     </div>
   );

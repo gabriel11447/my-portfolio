@@ -1,15 +1,17 @@
-import type { RideStep } from "@/data/ride";
+import { steps } from "@/data/ride";
+import { useCopy } from "@/i18n";
 import styles from "./RiderPhone.module.scss";
 import type { Car } from "./useCar";
 
-export default function RiderPhone({ step, car }: { step: RideStep; car: Car }) {
-  const short = step.moving
-    ? `${car.minutes} min`
-    : { waiting: "Matching", pickup: "Here", dropoff: "", arrived: "Done" }[step.leg];
+export default function RiderPhone({ index, car }: { index: number; car: Car }) {
+  const { ride: words } = useCopy();
+  const step = steps[index];
+  const { title, detail } = words.steps[index].rider;
+  const short = step.moving ? `${car.minutes} min` : words.short[step.leg];
 
   return (
     <div className={styles.phone}>
-      <p className={styles.whose}>On the rider&rsquo;s lock screen</p>
+      <p className={styles.whose}>{words.lockScreen}</p>
       <div className={styles.screen}>
         <div className={styles.island}>
           <CarIcon />
@@ -21,8 +23,8 @@ export default function RiderPhone({ step, car }: { step: RideStep; car: Car }) 
         <div className={styles.activity}>
           <div className={styles.head}>
             <div>
-              <p className={styles.title}>{step.rider.title}</p>
-              <p className={styles.detail}>{step.rider.detail}</p>
+              <p className={styles.title}>{title}</p>
+              <p className={styles.detail}>{detail}</p>
             </div>
             {step.moving && (
               <p className={styles.eta}>

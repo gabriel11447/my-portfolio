@@ -1,27 +1,33 @@
-import type { ReactNode } from "react";
+"use client";
+
+import type { ComponentType } from "react";
+import { useCopy } from "@/i18n";
 import styles from "./Islands.module.scss";
 import { Arcade, DogPark, Glade, Gym, HotSpring, House } from "./scenes";
 
-const islands: { name: string; note?: string; art: ReactNode }[] = [
-  { name: "Zelda", note: "My favorite from Nintendo", art: <Glade /> },
-  { name: "The gym", art: <Gym /> },
-  { name: "Games", art: <Arcade /> },
-  { name: "Dogs", art: <DogPark /> },
-  { name: "Capybaras", art: <HotSpring /> },
-  { name: "My girlfriend", note: "Next stop: building a family together", art: <House /> },
-];
+const islands = [
+  { id: "zelda", Scene: Glade },
+  { id: "gym", Scene: Gym },
+  { id: "games", Scene: Arcade },
+  { id: "dogs", Scene: DogPark },
+  { id: "capybaras", Scene: HotSpring },
+  { id: "girlfriend", Scene: House },
+] as const satisfies { id: string; Scene: ComponentType }[];
 
 export default function Islands() {
+  const { islands: words } = useCopy();
   return (
     <section className={`band ${styles.sea}`} aria-labelledby="map-title">
       <div className="wrap">
-        <h2 id="map-title">Also on my map</h2>
+        <h2 id="map-title">{words.title}</h2>
         <ul className={styles.map}>
-          {islands.map(({ name, note, art }) => (
-            <li key={name}>
-              {art}
-              <h3>{name}</h3>
-              {note && <p>{note}</p>}
+          {islands.map(({ id, Scene }) => (
+            <li key={id}>
+              <div role="img" aria-label={words[id].art}>
+                <Scene />
+              </div>
+              <h3>{words[id].name}</h3>
+              {words[id].note && <p>{words[id].note}</p>}
             </li>
           ))}
         </ul>

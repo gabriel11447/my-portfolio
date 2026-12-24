@@ -41,7 +41,10 @@ export function headingAt(points: readonly Point[], length: number, ease = 14): 
 }
 
 /** The next corner ahead and how far off it is, or null on the last stretch. */
-export function nextTurn(points: readonly Point[], length: number) {
+export function nextTurn(
+  points: readonly Point[],
+  length: number,
+): { side: "left" | "right"; distance: number } | null {
   let walked = 0;
   for (let i = 1; i < points.length - 1; i++) {
     walked += distance(points[i - 1], points[i]);

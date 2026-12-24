@@ -78,8 +78,15 @@ function Arm({ side, pose }: { side: 0 | 1; pose: Pose }) {
   );
 }
 
+interface TrainerProps {
+  /** The strike to hold the pads for. */
+  strike: Strike | null;
+  /** Changes with every call that is shouted, and is null in between. */
+  shout: number | null;
+}
+
 /** The pad holder, facing you. Limbs are placed by transforms, so poses blend. */
-export default function Trainer({ strike }: { strike: Strike | null }) {
+export default function Trainer({ strike, shout }: TrainerProps) {
   const pose = POSES[strike ?? "guard"];
 
   return (
@@ -133,6 +140,12 @@ export default function Trainer({ strike }: { strike: Strike | null }) {
           />
           <path d="M350 146L344 172H354" className={styles.nose} />
           <path d="M334 190Q350 197 367 189" className={styles.mouth} />
+          {shout !== null && (
+            <g key={shout} className={styles.shout}>
+              <ellipse cx="350" cy="190" rx="16" ry="14" className={styles.shoutInside} />
+              <path d="M338 182Q350 176 362 182L360 186H340Z" fill="#fff" />
+            </g>
+          )}
         </g>
 
         {/* Belly pad */}

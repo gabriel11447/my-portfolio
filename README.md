@@ -2,7 +2,8 @@
 
 My résumé as a ride. You land in an illustrated city and pick where to go: a playable trip across the
 three apps I work on, what I shipped recently, a shared ride to plan as the dispatcher, how I got here,
-and a round of Muay Thai pad work.
+and a round of Muay Thai pad work. In English at `/` and in Brazilian Portuguese at `/pt-br`, by day and by
+night.
 
 Live at [gabriel11447.vercel.app](https://gabriel11447.vercel.app/).
 
@@ -19,15 +20,17 @@ yarn dev
 
 ## Change the content
 
-Most of the words live in `src/data`. Section intros and the "Also on my map" islands
-(`Islands`) are in `src/components`:
+The words are in `src/i18n`: `en.ts` for English and `pt.ts` for Portuguese. TypeScript complains if one
+has something the other doesn't.
+
+The facts behind them, the same in both languages, are in `src/data`:
 
 | File              | What it holds                                                 |
 | ----------------- | ------------------------------------------------------------- |
-| `profile.ts`      | Name, role, links, and the sections shown in the navigation   |
+| `profile.ts`      | Name, links, and the sections shown in the navigation         |
 | `shipped.ts`      | "Just shipped". Give an item `art` to show it as a large card |
 | `reach.ts`        | Languages, live or in progress                                |
-| `career.ts`       | The timeline and the tools list                               |
+| `career.ts`       | The timeline and the GitHub counts                            |
 | `projects.ts`     | Side projects                                                 |
 | `ride.ts`         | The steps of the playable trip and what each one points out   |
 | `destinations.ts` | Where the landing screen can take you                         |
@@ -37,7 +40,28 @@ The shared ride puzzle is worked out in `src/lib/pool.ts`, and the streets and l
 screen are laid out in `src/components/Hero/plan.ts`.
 
 The icon is `src/app/icon.svg`. `favicon.ico`, `apple-icon.png` and the three `public/images/icon*.png`
-files are exports of it.
+files are exports of it. `public/images/share-*.png` are the pictures shown when someone shares a link, one
+for each language.
+
+## How it works
+
+- **Two languages.** Each has its own static page, so search engines and shared links get the right one. The
+  slider swaps the words in place, which keeps your spot on the page and any game in progress.
+- **Day and night.** It follows the system until you use the slider, then remembers your choice
+  (`src/lib/theme.ts`). In Sass, `@include night` styles both cases.
+- **Between sections.** The drawings in `src/components/Seam` move with the scroll through CSS scroll-driven
+  animations. Browsers without them show the finished picture.
+- **The trainer's voice.** Five short clips in `public/sounds`, played as each strike is called.
+
+## Accessibility
+
+The whole site, both games included, is meant to work with a screen reader, with only a keyboard, and with
+less motion. When changing something, keep these true:
+
+- Every control has a name that says what it does, and changes that matter are announced.
+- Focus never gets lost when a button disappears.
+- Drawings are described once or hidden, never read out piece by piece.
+- With reduced motion nothing moves by itself, and the pad work starts at the slow pace.
 
 This repository and the site are public. Only add work that has been released, described the way a
 user would see it: no client names, internal services or unreleased features.
@@ -46,5 +70,8 @@ user would see it: no client names, internal services or unreleased features.
 
 Next.js, React, TypeScript and Sass. No UI or animation libraries: the city, the maps, the
 phones, the ring and the trainer are SVG and CSS.
+
+The trainer's voice was generated with [PyThaiTTS](https://github.com/PyThaiNLP/PyThaiTTS) by PyThaiNLP
+(Apache License 2.0), then lowered and shortened.
 
 Pokémon and League of Legends belong to their owners. This is a personal site with no affiliation.

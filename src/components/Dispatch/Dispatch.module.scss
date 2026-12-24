@@ -1,3 +1,5 @@
+@use "../../styles/theme" as *;
+
 .dispatch {
   --block: #e2e8f4;
   --street: #fff;
@@ -9,8 +11,8 @@
   overflow: clip;
 }
 
-@media (prefers-color-scheme: dark) {
-  .dispatch {
+.dispatch {
+  @include night {
     --block: #17205c;
     --street: #2a3784;
     --route-line: #a9bbff;
@@ -176,11 +178,11 @@
     background: none;
     font-weight: 700;
 
-    &:hover:not(:disabled) {
+    &:hover:not([aria-disabled="true"]) {
       border-color: var(--ink);
     }
 
-    &:disabled {
+    &[aria-disabled="true"] {
       opacity: 0.45;
       cursor: default;
     }
@@ -332,6 +334,10 @@
     font-weight: 700;
     line-height: 1;
     box-shadow: 0 0 0 2px #fff;
+
+    &::before {
+      content: attr(data-turn);
+    }
   }
 }
 
@@ -425,5 +431,18 @@
 @keyframes grow {
   from {
     transform: scaleX(0);
+  }
+}
+
+// The narrowest the panel gets beside the map.
+@media (min-width: 861px) and (max-width: 1020px) {
+  .slots {
+    gap: 4px;
+  }
+
+  .slots .badge,
+  .empty {
+    width: 32px;
+    height: 32px;
   }
 }

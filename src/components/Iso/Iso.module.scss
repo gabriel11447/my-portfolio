@@ -1,3 +1,5 @@
+@use "../../styles/theme" as *;
+
 .shade {
   fill: var(--shade);
 }
@@ -51,7 +53,7 @@
   --dark: #0e1647;
 
   // Navy on a navy island would disappear.
-  @media (prefers-color-scheme: dark) {
+  @include night {
     --top: #c3cdf0;
     --lit: #93a2da;
     --dark: #6b7cc0;

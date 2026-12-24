@@ -67,6 +67,10 @@ const blocks = (path: readonly Corner[]) =>
 
 const minutesBetween = (from: Corner, to: Corner) => blocks(drive(from, to)) * BLOCK;
 
+/** Minutes from wherever the car is now, which is what a dispatcher would ask. */
+export const minutesTo = ({ car, stops }: Trips, order: readonly Stop[], stop: Stop) =>
+  minutesBetween(order.length ? stops[order[order.length - 1]] : car, stops[stop]);
+
 /** Minutes on the clock on reaching each stop. */
 export function arrivals({ car, stops }: Trips, order: readonly Stop[]): number[] {
   let clock = 0;

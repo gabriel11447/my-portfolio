@@ -12,7 +12,7 @@ const likes: Like[] = [
   { name: "Zelda", note: "My favorite from Nintendo", tone: "forest", art: <Sword /> },
   { name: "Muay Thai", tone: "sand", art: <Glove /> },
   { name: "The gym", tone: "navy", art: <Barbell /> },
-  { name: "Games in general", tone: "blue", art: <Controller /> },
+  { name: "Games", tone: "blue", art: <Controller /> },
   { name: "Dogs", tone: "sky", art: <Dog /> },
   { name: "Capybaras", tone: "spring", art: <Capybara /> },
   {

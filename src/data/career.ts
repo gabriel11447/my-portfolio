@@ -28,9 +28,14 @@ export const careerStops: CareerStop[] = [
     body: "The first generation of the driver and rider apps for The Drivers Cooperative, in React Native.",
   },
   {
+    when: "2022 to 2023",
+    title: "WebSolutionsFL",
+    body: "A part-time contract on a crypto wallet app, in React Native and TypeScript, for storing and trading NFTs.",
+  },
+  {
     when: "Late 2022",
     title: "Driver Systems",
-    body: "Started with the rider app, in React Native: booking, payments and live tracking.",
+    body: "Joined to help rebuild the whole platform, starting with the rider app: booking, payments and live tracking.",
     figure: "725",
     unit: "commits",
   },

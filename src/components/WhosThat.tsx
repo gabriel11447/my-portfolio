@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { artwork, pokemon } from "@/data/pokemon";
-import Likes from "./Likes";
 import styles from "./WhosThat.module.scss";
 
 interface Round {
@@ -46,7 +45,7 @@ export default function WhosThat() {
   };
 
   return (
-    <section id="play" className={`band ${styles.play}`} aria-labelledby="play-title">
+    <section id="pokemon" className={`band ${styles.play}`} aria-labelledby="pokemon-title">
       <div className={`wrap ${styles.grid}`}>
         <div className={styles.stage}>
           {failed ? (
@@ -70,7 +69,7 @@ export default function WhosThat() {
         </div>
 
         <div>
-          <h2 id="play-title">Who&rsquo;s that Pokémon?</h2>
+          <h2 id="pokemon-title">Who&rsquo;s that Pokémon?</h2>
           <p className={styles.text}>
             Zelda is my favorite from Nintendo, but I like Pokémon enough to have built two
             Pokédexes and an earlier version of this game. League of Legends got a stats app.
@@ -115,9 +114,6 @@ export default function WhosThat() {
             )}
           </div>
         </div>
-      </div>
-      <div className="wrap">
-        <Likes />
       </div>
     </section>
   );

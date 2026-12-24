@@ -31,6 +31,9 @@ Most of the words live in `src/data`. Section intros and the "Also on my map" is
 | `ride.ts`     | The steps of the playable trip and what each one points out   |
 | `strikes.ts`  | The five Muay Thai strikes. The rules are in `lib/padwork.ts` |
 
+The icon is `src/app/icon.svg`. `favicon.ico`, `apple-icon.png` and the three `public/images/icon*.png`
+files are exports of it.
+
 This repository and the site are public. Only add work that has been released, described the way a
 user would see it: no client names, internal services or unreleased features.
 

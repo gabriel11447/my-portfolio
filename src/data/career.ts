@@ -8,19 +8,29 @@ export interface CareerStop {
 
 export const careerStops: CareerStop[] = [
   {
-    when: "University",
+    when: "2018 to 2022",
     title: "Computer Science at UNESP",
     body: "São Paulo State University, Brazil.",
   },
   {
-    when: "2020 to 2021",
-    title: "Learning by building",
-    body: "A run of React and React Native projects. One of them, a League of Legends stats app called Oráculo, went up on Google Play.",
+    when: "Until 2020",
+    title: "iCampus, at InfoJr",
+    body: "UNESP's junior enterprise, where we built the campus app. I learned React Native there, moving it from class to functional components.",
   },
   {
-    when: "Nov 2022",
-    title: "The first rider app",
-    body: "My first commit on the rideshare platform: the original rider app, in React Native, with booking, payments and live tracking.",
+    when: "2020 to 2021",
+    title: "Internship at PECEGE",
+    body: "Worked on Move, the app for the ESALQ MBA.",
+  },
+  {
+    when: "2021 to 2022",
+    title: "CodeXTeam",
+    body: "The first generation of the driver and rider apps for The Drivers Cooperative, in React Native.",
+  },
+  {
+    when: "Late 2022",
+    title: "Driver Systems",
+    body: "Started with the rider app, in React Native: booking, payments and live tracking.",
     figure: "725",
     unit: "commits",
   },

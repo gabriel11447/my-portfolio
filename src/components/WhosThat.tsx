@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { artwork, pokemon } from "@/data/pokemon";
+import Likes from "./Likes";
 import styles from "./WhosThat.module.scss";
 
 interface Round {
@@ -71,8 +72,8 @@ export default function WhosThat() {
         <div>
           <h2 id="play-title">Who&rsquo;s that Pokémon?</h2>
           <p className={styles.text}>
-            Off the clock it&rsquo;s Pokémon and League of Legends. I like them enough to have built
-            two Pokédexes, a stats app for League, and an earlier version of this game.
+            Zelda is my favorite from Nintendo, but I like Pokémon enough to have built two
+            Pokédexes and an earlier version of this game. League of Legends got a stats app.
           </p>
 
           <div className={styles.options}>
@@ -114,6 +115,9 @@ export default function WhosThat() {
             )}
           </div>
         </div>
+      </div>
+      <div className="wrap">
+        <Likes />
       </div>
     </section>
   );

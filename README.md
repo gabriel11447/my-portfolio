@@ -18,7 +18,8 @@ yarn dev
 
 ## Change the content
 
-All the words live in `src/data`, apart from a few section intros:
+Most of the words live in `src/data`. Section intros and the "Also on my map" drawings
+(`Likes.tsx`) are in `src/components`:
 
 | File          | What it holds                                                 |
 | ------------- | ------------------------------------------------------------- |

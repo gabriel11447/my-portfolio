@@ -2,8 +2,10 @@
 
 import { FaGithub, FaLinkedin, FaUniversalAccess } from "react-icons/fa";
 import NewTab from "@/components/NewTab";
+import Words from "@/components/Words";
 import { profile } from "@/data/profile";
 import { useCopy } from "@/i18n";
+import { pop } from "@/lib/pop";
 import styles from "./Contact.module.scss";
 
 export default function Contact() {
@@ -11,9 +13,13 @@ export default function Contact() {
   return (
     <footer id="contact" className={`band ${styles.contact}`}>
       <div className="wrap">
-        <h2>{contact.title}</h2>
-        <p className="lede">{contact.text}</p>
-        <div className={styles.actions}>
+        <h2 ref={pop} data-words>
+          <Words text={contact.title} />
+        </h2>
+        <p className="lede" ref={pop}>
+          {contact.text}
+        </p>
+        <div className={styles.actions} ref={pop}>
           <a
             className="button buttonSolid"
             href={profile.linkedin}
@@ -29,7 +35,7 @@ export default function Contact() {
           </a>
         </div>
 
-        <div id="access" className={styles.access}>
+        <div id="access" className={styles.access} ref={pop}>
           <FaUniversalAccess aria-hidden="true" />
           <div>
             <h3>{access.title}</h3>

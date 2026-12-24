@@ -1,7 +1,9 @@
 "use client";
 
 import type { ComponentType } from "react";
+import Words from "@/components/Words";
 import { useCopy } from "@/i18n";
+import { pop } from "@/lib/pop";
 import styles from "./Islands.module.scss";
 import { Arcade, DogPark, Glade, Gym, HotSpring, House } from "./scenes";
 
@@ -19,10 +21,12 @@ export default function Islands() {
   return (
     <section className={`band ${styles.sea}`} aria-labelledby="map-title">
       <div className="wrap">
-        <h2 id="map-title">{words.title}</h2>
+        <h2 id="map-title" ref={pop} data-words>
+          <Words text={words.title} />
+        </h2>
         <ul className={styles.map}>
           {islands.map(({ id, Scene }) => (
-            <li key={id}>
+            <li key={id} ref={pop}>
               <div role="img" aria-label={words[id].art}>
                 <Scene />
               </div>

@@ -17,8 +17,10 @@ import {
   STOPS,
   type Stop,
 } from "@/lib/pool";
+import Words from "@/components/Words";
 import { useCopy } from "@/i18n";
 import { roundedPath } from "@/lib/polyline";
+import { pop } from "@/lib/pop";
 import CityMap from "./CityMap";
 import styles from "./Dispatch.module.scss";
 
@@ -87,8 +89,12 @@ export default function Dispatch() {
     <section id="dispatch" className={`band ${styles.dispatch}`} aria-labelledby="dispatch-title">
       <div className={`wrap ${styles.grid}`}>
         <div className={styles.panel}>
-          <h2 id="dispatch-title">{words.title}</h2>
-          <p className={styles.text}>{words.text}</p>
+          <h2 id="dispatch-title" ref={pop} data-words>
+            <Words text={words.title} />
+          </h2>
+          <p className={styles.text} ref={pop}>
+            {words.text}
+          </p>
 
           <ol className={styles.slots} aria-label={showBest ? words.bestRoute : words.yourRoute}>
             {STOPS.map((slot) => {
@@ -160,7 +166,9 @@ export default function Dispatch() {
             )}
           </div>
 
-          <p className={styles.note}>{words.note}</p>
+          <p className={styles.note} ref={pop}>
+            {words.note}
+          </p>
         </div>
 
         <div className={styles.map} role="group" aria-label={words.map} ref={map}>

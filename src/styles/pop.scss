@@ -1,0 +1,50 @@
+// The moves for lib/pop.ts, which marks each element as in, above or below the
+// part of the screen people read. Nothing here applies on paper or with less motion.
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-pop]:not([data-words]),
+  [data-words] .word {
+    --away: 26px;
+    --small: 0.8;
+
+    transition:
+      opacity 0.16s linear,
+      transform 0.5s cubic-bezier(0.3, 1.75, 0.5, 1),
+      transform-origin 0.5s;
+    transition-delay: calc(var(--pop-wait, 0ms) + var(--word, 0) * 45ms);
+  }
+
+  [data-words] .word {
+    --away: 0.45em;
+    --small: 0.35;
+  }
+
+  // Whatever the keyboard is on stays where it can be seen.
+  [data-pop="below"]:not([data-words], :focus-visible, :has(:focus-visible)),
+  [data-pop="below"][data-words]:not(:focus-visible) .word {
+    opacity: 0;
+    transform: translateY(var(--away)) scale(var(--small));
+    // Shrinks towards the edge it comes in by, so tall cards don't arrive late.
+    transform-origin: 50% 0;
+  }
+
+  [data-pop="above"]:not([data-words], :focus-visible, :has(:focus-visible)),
+  [data-pop="above"][data-words]:not(:focus-visible) .word {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--away))) scale(var(--small));
+    transform-origin: 50% 100%;
+  }
+
+  // Out is quicker than in, and has no bounce.
+  [data-pop="below"]:not([data-words]),
+  [data-pop="above"]:not([data-words]),
+  [data-pop="below"][data-words] .word,
+  [data-pop="above"][data-words] .word {
+    transition-duration: 0.2s;
+    transition-timing-function: ease-in;
+    transition-delay: calc(var(--word, 0) * 25ms);
+  }
+}
+
+.word {
+  display: inline-block;
+}

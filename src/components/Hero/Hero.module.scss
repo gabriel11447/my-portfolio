@@ -114,7 +114,13 @@
     letter-spacing: -0.035em;
   }
 
-  h1 span {
+  // The greeting pops in as the page opens. After that it's up to lib/pop.
+  h1 :global(.word) {
+    animation: greet 0.55s cubic-bezier(0.3, 1.75, 0.5, 1) calc(0.15s + var(--word) * 0.08s)
+      backwards;
+  }
+
+  .whereTo {
     display: block;
     color: var(--red-deep);
   }
@@ -347,6 +353,13 @@
 @media (min-width: 481px) and (max-width: 860px) {
   .scene {
     top: 262px;
+  }
+}
+
+@keyframes greet {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em) scale(0.35);
   }
 }
 

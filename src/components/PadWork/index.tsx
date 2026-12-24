@@ -3,9 +3,11 @@
 import { Kanit } from "next/font/google";
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { FaHourglassHalf, FaVolumeMute, FaVolumeUp } from "react-icons/fa";
+import Words from "@/components/Words";
 import { strikeById, strikes } from "@/data/strikes";
 import { useCopy } from "@/i18n";
 import { summarize, type Summary } from "@/lib/padwork";
+import { pop } from "@/lib/pop";
 import Arena from "./Arena";
 import { Guard, Limb } from "./Limbs";
 import styles from "./PadWork.module.scss";
@@ -122,8 +124,12 @@ export default function PadWork() {
       <div className={`wrap ${styles.grid}`} ref={arena}>
         <div className={styles.words}>
           <div className={styles.intro} hidden={phase !== "idle"}>
-            <h2 id="pads-title">{words.title}</h2>
-            <p className={styles.text}>{words.text}</p>
+            <h2 id="pads-title" ref={pop} data-words>
+              <Words text={words.title} />
+            </h2>
+            <p className={styles.text} ref={pop}>
+              {words.text}
+            </p>
             <p className="srOnly">{words.byEar}</p>
             {phase === "idle" && actions}
           </div>

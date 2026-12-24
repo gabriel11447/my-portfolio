@@ -51,6 +51,8 @@ for each language.
   (`src/lib/theme.ts`). In Sass, `@include night` styles both cases.
 - **Between sections.** The drawings in `src/components/Seam` move with the scroll through CSS scroll-driven
   animations. Browsers without them show the finished picture.
+- **Popping text.** Give an element `ref={pop}` from `src/lib/pop.ts` and it pops in when it gets on screen and
+  out when it leaves. Headings also take `data-words` and a `Words` inside, so they pop word by word.
 - **The trainer's voice.** Five short clips in `public/sounds`, played as each strike is called.
 
 ## Accessibility

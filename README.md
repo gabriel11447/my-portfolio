@@ -75,6 +75,6 @@ Next.js, React, TypeScript and Sass. No UI or animation libraries: the city, the
 phones, the ring and the trainer are SVG and CSS.
 
 The trainer's voice was generated with [PyThaiTTS](https://github.com/PyThaiNLP/PyThaiTTS) by PyThaiNLP
-(Apache License 2.0), then deepened and given the echo of a gym.
+(Apache License 2.0), then deepened, roughened and given the echo of a gym.
 
 Pokémon and League of Legends belong to their owners. This is a personal site with no affiliation.

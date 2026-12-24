@@ -53,9 +53,12 @@ export function bell() {
   });
 }
 
-// The trainer's voice is one short clip per strike, made with PyThaiTTS (Apache 2.0)
-// and then lowered and roughened. They load the first time a sound is wanted.
-let clips: Map<Strike, AudioBuffer> | null = null;
+// The trainer's voice is a few takes of each strike, made with PyThaiTTS (Apache 2.0).
+// Nobody shouts a word the same way twice, so no take plays twice in a row. They load
+// the first time a sound is wanted.
+const TAKES = [1, 2, 3];
+let clips: Map<Strike, AudioBuffer[]> | null = null;
+const lastTake = new Map<Strike, AudioBuffer>();
 let speaking: { source: AudioBufferSourceNode; gain: GainNode } | null = null;
 // A word asked for before its clip arrived. Said as it does, unless that is too late.
 let waiting: { id: Strike; until: number } | null = null;
@@ -64,35 +67,42 @@ let waiting: { id: Strike; until: number } | null = null;
 export function loadVoice() {
   if (clips) return;
   const at = audio();
-  const loaded = new Map<Strike, AudioBuffer>();
+  const loaded = new Map<Strike, AudioBuffer[]>(strikes.map(({ id }) => [id, []]));
   clips = loaded;
-  for (const { id } of strikes) {
-    fetch(`/sounds/${id}.mp3`)
-      .then((response) => response.arrayBuffer())
-      .then((bytes) => at.decodeAudioData(bytes))
-      .then((clip) => {
-        loaded.set(id, clip);
-        if (waiting?.id === id && performance.now() < waiting.until) call(id);
-      })
-      .catch(() => {
-        // Offline or blocked: the word is still on the screen. Try again next time.
-        clips = null;
-      });
+  for (const [id, takes] of loaded) {
+    for (const take of TAKES) {
+      fetch(`/sounds/${id}-${take}.mp3`)
+        .then((response) => response.arrayBuffer())
+        .then((bytes) => at.decodeAudioData(bytes))
+        .then((clip) => {
+          takes.push(clip);
+          if (waiting?.id === id && performance.now() < waiting.until) call(id);
+        })
+        .catch(() => {
+          // Offline or blocked: the word is still on the screen. Try again next time.
+          clips = null;
+        });
+    }
   }
 }
 
 /** Shouts a strike, cutting off the one before it. */
 export function call(id: Strike) {
   hush();
-  const clip = clips?.get(id);
-  if (!clip) {
+  const takes = clips?.get(id) ?? [];
+  if (!takes.length) {
     waiting = { id, until: performance.now() + 1200 };
     return;
   }
+  const fresh = takes.filter((take) => take !== lastTake.get(id));
+  const clip = fresh[Math.floor(Math.random() * fresh.length)] ?? takes[0];
+  lastTake.set(id, clip);
+
   const at = audio();
   const source = at.createBufferSource();
   const gain = at.createGain();
   source.buffer = clip;
+  source.playbackRate.value = 0.98 + Math.random() * 0.04;
   source.connect(gain).connect(at.destination);
   source.start();
   speaking = { source, gain };

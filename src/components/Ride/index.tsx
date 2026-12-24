@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 import NewTab from "@/components/NewTab";
+import Words from "@/components/Words";
 import { steps } from "@/data/ride";
 import { useCopy } from "@/i18n";
+import { pop } from "@/lib/pop";
 import DispatchPanel from "./DispatchPanel";
 import DriverPhone from "./DriverPhone";
 import RiderPhone from "./RiderPhone";
@@ -29,8 +31,12 @@ export default function Ride() {
   return (
     <section id="ride" className={`band ${styles.ride}`} aria-labelledby="ride-title">
       <div className="wrap">
-        <h2 id="ride-title">{words.title}</h2>
-        <p className={styles.lede}>{words.intro}</p>
+        <h2 id="ride-title" ref={pop} data-words>
+          <Words text={words.title} />
+        </h2>
+        <p className={styles.lede} ref={pop}>
+          {words.intro}
+        </p>
 
         <p className="srOnly" aria-live="polite">
           {driven && news}
@@ -65,7 +71,9 @@ export default function Ride() {
           </Surface>
         </div>
 
-        <p className={styles.note}>{words.note}</p>
+        <p className={styles.note} ref={pop}>
+          {words.note}
+        </p>
       </div>
     </section>
   );
@@ -84,7 +92,7 @@ function Surface({ className, name, detail, built, href, children }: SurfaceProp
   return (
     <figure className={`${styles.surface} ${className}`}>
       {children}
-      <figcaption>
+      <figcaption ref={pop}>
         <h3>
           {href ? (
             <a href={href} target="_blank" rel="noreferrer">

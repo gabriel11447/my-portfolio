@@ -13,9 +13,11 @@ import {
   FaRoute,
 } from "react-icons/fa";
 import NewTab from "@/components/NewTab";
+import Words from "@/components/Words";
 import { destinations, type Destination } from "@/data/destinations";
 import { profile } from "@/data/profile";
 import { useCopy } from "@/i18n";
+import { popAway } from "@/lib/pop";
 import { prefersStill } from "@/lib/transition";
 import City from "./City";
 import styles from "./Hero.module.scss";
@@ -114,10 +116,13 @@ export default function Hero() {
       </div>
 
       <div className={styles.front}>
-        <h1>
-          {words.hello} <span>{words.whereTo}</span>
+        <h1 ref={popAway} data-words>
+          <Words text={words.hello} />{" "}
+          <span className={styles.whereTo}>
+            <Words text={words.whereTo} after={words.hello.split(" ").length} />
+          </span>
         </h1>
-        <div className={styles.who}>
+        <div className={styles.who} ref={popAway}>
           <p>
             <strong>{profile.name}</strong>, {role}. <span>{words.work}</span>
           </p>
@@ -138,7 +143,7 @@ export default function Hero() {
             const Icon = icons[id];
             const { label, hint } = words.places[id];
             return (
-              <li key={id}>
+              <li key={id} ref={popAway}>
                 <a
                   href={`#${id}`}
                   data-active={to === id}

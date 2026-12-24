@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Words from "@/components/Words";
 import { shipped, surfaces, type Shipped as Item, type Surface } from "@/data/shipped";
 import { useCopy } from "@/i18n";
+import { pop } from "@/lib/pop";
 import Picture from "./art";
 import styles from "./Shipped.module.scss";
 
@@ -19,8 +21,10 @@ export default function Shipped() {
     <section id="shipped" className={`band ${styles.shipped}`} aria-labelledby="shipped-title">
       <div className="wrap">
         <div className={styles.top}>
-          <h2 id="shipped-title">{words.title}</h2>
-          <div className={styles.filters} role="group" aria-label={words.filter}>
+          <h2 id="shipped-title" ref={pop} data-words>
+            <Words text={words.title} />
+          </h2>
+          <div className={styles.filters} ref={pop} role="group" aria-label={words.filter}>
             {filters.map((name) => (
               <button
                 key={name}
@@ -40,7 +44,7 @@ export default function Shipped() {
         {hot.length > 0 && (
           <ul className={styles.hot} data-count={hot.length}>
             {hot.map((item) => (
-              <li key={item.id}>
+              <li key={item.id} ref={pop}>
                 {item.art && <Picture of={item.art} />}
                 <h3>{words.items[item.id].title}</h3>
                 <p>{words.items[item.id].body}</p>
@@ -52,7 +56,7 @@ export default function Shipped() {
 
         <ul className={styles.rest}>
           {rest.map((item) => (
-            <li key={item.id}>
+            <li key={item.id} ref={pop}>
               <h3>{words.items[item.id].title}</h3>
               <p>{words.items[item.id].body}</p>
               <Meta {...item} />

@@ -42,7 +42,7 @@
     display: flex;
     flex-direction: column;
     grid-column: span 2;
-    padding: 28px 28px 22px;
+    padding: 16px 16px 22px;
     border-radius: 28px;
     background: var(--red-deep);
     color: #fff;
@@ -65,8 +65,31 @@
     grid-column: span 6;
   }
 
+  // A card on its own is wide, so its picture goes beside the text.
+  @media (min-width: 861px) {
+    &[data-count="1"] li {
+      display: grid;
+      grid-template-columns: 400px minmax(0, 1fr);
+      grid-template-rows: auto auto 1fr;
+      column-gap: 24px;
+
+      svg {
+        grid-row: 1 / 4;
+      }
+    }
+  }
+
   h3 {
     font-size: clamp(1.625rem, 1.2rem + 1.2vw, 2.125rem);
+  }
+
+  h3 {
+    margin-top: 24px;
+  }
+
+  h3,
+  p {
+    padding-inline: 12px;
   }
 
   h3 + p {

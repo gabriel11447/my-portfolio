@@ -1,0 +1,235 @@
+// The hero's sea again, so the page ends where it started.
+.sea {
+  background: var(--sea);
+  overflow: clip;
+}
+
+.map {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px 24px;
+  margin-top: 24px;
+
+  li {
+    text-align: center;
+  }
+
+  // The middle column drifts down a little, so the islands don't sit on a grid.
+  li:nth-child(3n + 2) {
+    translate: 0 56px;
+  }
+
+  h3 {
+    margin-top: 6px;
+    font-size: 1.5rem;
+  }
+
+  p {
+    margin-top: 4px;
+  }
+
+  @media (min-width: 861px) {
+    padding-bottom: 56px;
+  }
+}
+
+.island {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.shallows {
+  fill: var(--sea-deep);
+  opacity: 0.6;
+}
+
+.shore {
+  fill: var(--land-edge);
+}
+
+.grass {
+  fill: var(--park);
+}
+
+.paved {
+  fill: var(--land);
+}
+
+// Gym
+.mat {
+  fill: #0e1647;
+  opacity: 0.16;
+}
+
+.bar {
+  stroke: #8f9cc0;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+// Arcade
+.check {
+  fill: var(--wall-lit);
+}
+
+.marquee {
+  fill: #ffc94d;
+}
+
+.screen {
+  fill: #070b2a;
+}
+
+.sprite {
+  fill: #6bea86;
+  animation: march 1.2s steps(1) infinite;
+  animation-play-state: var(--loops, running);
+}
+
+// Dog park
+.kennel {
+  fill: #dda566;
+}
+
+.roofDark {
+  fill: #1d2766;
+}
+
+.roofLit {
+  fill: #3a478f;
+}
+
+.hole {
+  fill: #5b3a1a;
+}
+
+// Hot spring
+.bank {
+  fill: var(--park-edge);
+}
+
+.spring {
+  fill: #7fd0ea;
+}
+
+.ripple {
+  fill: none;
+  stroke: #d9f3fb;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.steam {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 6;
+  stroke-linecap: round;
+  opacity: 0.55;
+  animation: rise 3.2s ease-in-out infinite;
+  animation-play-state: var(--loops, running);
+}
+
+// House
+.gable {
+  fill: var(--wall-lit);
+}
+
+.door {
+  fill: #e51c44;
+}
+
+.window {
+  fill: #ffc94d;
+}
+
+.step {
+  fill: #fff;
+}
+
+.heart {
+  fill: #e51c44;
+}
+
+// Each island answers a pointer with one small move of its own.
+.lift,
+.press,
+.nod,
+.bob,
+.lean,
+.leanBack,
+.heart {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.map li:hover {
+  .lift {
+    transform: translateY(-22px);
+  }
+
+  .press {
+    transform: translateY(-20px);
+  }
+
+  .nod {
+    transform: rotate(8deg);
+  }
+
+  .bob {
+    transform: translateY(-9px);
+  }
+
+  .lean {
+    transform: rotate(7deg);
+  }
+
+  .leanBack {
+    transform: rotate(-7deg);
+  }
+
+  .heart {
+    transform: scale(1.35);
+  }
+}
+
+@media (max-width: 860px) {
+  .map {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 12px;
+
+    li:nth-child(3n + 2) {
+      translate: none;
+    }
+
+    h3 {
+      font-size: 1.1875rem;
+    }
+
+    p {
+      font-size: 0.9375rem;
+      line-height: 1.35;
+    }
+  }
+}
+
+@keyframes march {
+  50% {
+    transform: translate(4px, 2.3px);
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.6;
+  }
+  to {
+    transform: translateY(-12px);
+    opacity: 0;
+  }
+}

@@ -1,0 +1,318 @@
+.gym {
+  position: relative;
+  background: radial-gradient(90% 80% at 70% 40%, #1a2574, #0a1038 60%, #070b2a);
+  color: #fff;
+  overflow: clip;
+
+  :focus-visible {
+    outline-color: #fff;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 0 40px;
+  align-items: center;
+  scroll-margin-block: 80px 60px;
+  // The page is placed by hand when a round starts and ends.
+  overflow-anchor: none;
+}
+
+// Intro, calls and result share one cell, so the page never jumps.
+.words {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  min-height: 420px;
+  align-items: center;
+
+  > * {
+    grid-area: 1 / 1;
+  }
+}
+
+.intro[hidden] {
+  display: block;
+  visibility: hidden;
+}
+
+.text {
+  max-width: 42ch;
+  margin-top: 18px;
+  font-size: 1.1875rem;
+  color: #d3dbf6;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.start,
+.sound {
+  min-height: 52px;
+  padding: 10px 26px 7px;
+  border: 2px solid #e51c44;
+  border-radius: 999px;
+  background: #e51c44;
+  font-weight: 700;
+
+  &:hover {
+    border-color: #fff;
+    background: #fff;
+    color: #0e1647;
+  }
+}
+
+.sound {
+  border-color: #5567c4;
+  background: none;
+
+  &[aria-pressed="true"] {
+    border-color: #fff;
+  }
+}
+
+.meters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 24px;
+  font-size: 1.125rem;
+  color: #c3cbea;
+
+  b {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.streak b {
+  color: #ffc94d;
+}
+
+.call {
+  margin-left: -0.04em;
+  font-family: var(--font-kanit), sans-serif;
+  font-size: clamp(8rem, 15vw, 13.5rem);
+  font-weight: 800;
+  // Thai needs room above for its vowels and tone marks. None of these words
+  // has one below, so the space under the line is taken back.
+  margin-bottom: -0.2em;
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  animation: shout 0.16s ease-out;
+
+  &[data-missed="true"] {
+    color: #ff5a78;
+  }
+}
+
+.line {
+  display: flex;
+  gap: 8px 22px;
+  min-height: 1.4em;
+  font-size: 1.875rem;
+  font-weight: 800;
+  line-height: 1.3;
+
+  [data-state="done"] {
+    color: #5d6fc4;
+    text-decoration: line-through;
+  }
+
+  [data-state="next"] {
+    color: #8d9ce0;
+  }
+}
+
+.score {
+  font-size: 1.75rem;
+  font-weight: 800;
+
+  b {
+    display: block;
+    font-size: clamp(7rem, 13vw, 11rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+  }
+}
+
+.rank {
+  margin-top: 4px;
+  font-size: 1.25rem;
+  color: #ffc94d;
+}
+
+.result dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  margin-top: 22px;
+
+  dt {
+    font-size: 0.9375rem;
+    color: #c3cbea;
+  }
+
+  dd {
+    font-size: 1.25rem;
+    font-weight: 800;
+  }
+}
+
+.controls {
+  position: relative;
+  z-index: 1;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+
+  button {
+    position: relative;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    min-height: 84px;
+    padding: 10px 8px 6px;
+    border: 2px solid transparent;
+    border-radius: 22px;
+    background: #fff;
+    color: #0e1647;
+    font-size: 1.1875rem;
+    font-weight: 800;
+    line-height: 1.2;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+
+    &:hover {
+      background: #dde3f0;
+    }
+
+    &:active,
+    &[data-pressed="true"] {
+      background: #e51c44;
+      color: #fff;
+    }
+
+    &[data-wrong="true"] {
+      background: #5d6fc4;
+    }
+
+    &[data-hint="true"] {
+      background: #ffc94d;
+    }
+  }
+
+  small {
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  [lang="th"] {
+    font-family: var(--font-kanit), sans-serif;
+  }
+
+  kbd {
+    position: absolute;
+    top: 10px;
+    left: 14px;
+    font: inherit;
+    font-size: 0.875rem;
+    opacity: 0.6;
+  }
+}
+
+.stop {
+  grid-column: 1 / -1;
+  justify-self: start;
+  min-height: 44px;
+  margin-bottom: -44px;
+  padding: 10px 0 6px;
+  border: 0;
+  background: none;
+  color: #c3cbea;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (hover: none) {
+  .controls kbd {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .words {
+    min-height: 0;
+    align-items: end;
+  }
+
+  .stage {
+    max-width: 560px;
+    margin: -28px auto 0;
+
+    // The smallest phones: a smaller trainer keeps the call and the buttons on screen.
+    @media (max-height: 600px) {
+      width: 84%;
+    }
+  }
+
+  .grid {
+    scroll-margin-bottom: 16px;
+  }
+
+  // The clock moves up beside the call, so a whole round fits one screen.
+  .hud {
+    position: relative;
+  }
+
+  .meters {
+    position: absolute;
+    top: 12px;
+    right: 0;
+    flex-direction: column;
+    align-items: end;
+    gap: 0;
+  }
+
+  .call {
+    font-size: clamp(5.5rem, 27vw, 8rem);
+    line-height: 1.25;
+  }
+
+  .line {
+    font-size: 1.5rem;
+  }
+
+  .controls {
+    gap: 6px;
+
+    button {
+      min-height: 76px;
+      padding-inline: 2px;
+      border-radius: 18px;
+      font-size: 1rem;
+    }
+  }
+}
+
+@keyframes shout {
+  from {
+    transform: scale(1.12);
+    opacity: 0.4;
+  }
+}

@@ -1,12 +1,19 @@
 .route {
   --rail: 172px;
 
-  position: relative;
+  display: grid;
   margin-top: 48px;
+
+  // The list and the car's lane share one grid, so the lane can end exactly at
+  // the last stop.
+  ol {
+    display: contents;
+  }
 
   li {
     position: relative;
     display: grid;
+    grid-area: var(--row) / 1;
     grid-template-columns: calc(var(--rail) - 40px) minmax(0, 1fr) auto;
     gap: 0 80px;
     padding: 0 0 44px;
@@ -20,7 +27,7 @@
       left: var(--rail);
       width: 10px;
       margin-left: -5px;
-      background: var(--link);
+      background: linear-gradient(var(--link) 0 0) no-repeat var(--line);
     }
 
     // The stop itself.
@@ -49,6 +56,59 @@
         background: #fff;
       }
     }
+  }
+}
+
+.lane {
+  z-index: 1;
+  width: 34px;
+  margin: 14px 0 -14px calc(var(--rail) - 17px);
+  pointer-events: none;
+}
+
+// The car keeps level with the reader's eye, and the road fills in behind it.
+.car {
+  position: sticky;
+  top: calc(46vh - 17px);
+  width: 34px;
+  height: 34px;
+  margin-block: -17px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lane {
+    display: none;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .route li {
+      &::before {
+        animation: fill linear both;
+        animation-timeline: view(block 46% 53.9%);
+      }
+
+      &::after {
+        animation: arrive linear both;
+        animation-timeline: view(block 46% 53.9%);
+      }
+    }
+  }
+}
+
+@keyframes fill {
+  from {
+    background-size: 100% 0%;
+  }
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+@keyframes arrive {
+  from {
+    border-color: var(--line);
   }
 }
 

@@ -1,17 +1,24 @@
-import type { RideStep } from "@/data/ride";
+import { steps } from "@/data/ride";
+import { useCopy } from "@/i18n";
 import Streets from "./Streets";
 import styles from "./DriverPhone.module.scss";
 import Swipe from "./Swipe";
 import type { Car } from "./useCar";
 
 interface Props {
-  step: RideStep;
   index: number;
   car: Car;
   onAdvance: () => void;
 }
 
-export default function DriverPhone({ step, index, car, onAdvance }: Props) {
+export default function DriverPhone({ index, car, onAdvance }: Props) {
+  const { ride: words } = useCopy();
+  const step = steps[index];
+  const { title, detail, action } = words.steps[index].driver;
+  const { turn } = car;
+  const guidance = turn
+    ? words.turn(turn.side, turn.feet)
+    : words.ahead[step.leg === "dropoff" ? "dropoff" : "pickup"];
   const [x, y] = car.position;
 
   return (
@@ -34,8 +41,8 @@ export default function DriverPhone({ step, index, car, onAdvance }: Props) {
         </svg>
 
         <div className={styles.banner} data-kind={index === 0 ? "offer" : "guide"}>
-          <p className={styles.title}>{step.driver.title}</p>
-          <p>{step.moving ? car.instruction : step.driver.detail}</p>
+          <p className={styles.title}>{title}</p>
+          <p>{step.moving ? guidance : detail}</p>
         </div>
 
         <div className={styles.sheet}>
@@ -44,17 +51,21 @@ export default function DriverPhone({ step, index, car, onAdvance }: Props) {
               <>
                 <strong>{car.minutes} min</strong>
                 <span>
-                  {index === 0 ? "to pickup" : step.leg === "pickup" ? "to Sam" : "to drop-off"}
+                  {index === 0
+                    ? words.toPickup
+                    : step.leg === "pickup"
+                      ? words.toRider
+                      : words.toDropoff}
                 </span>
               </>
             ) : (
               <>
-                <strong>{index === 2 ? "Sam" : "Nice driving"}</strong>
-                {index === 2 && <span>1 rider</span>}
+                <strong>{index === 2 ? "Sam" : words.niceDriving}</strong>
+                {index === 2 && <span>{words.oneRider}</span>}
               </>
             )}
           </p>
-          <Swipe key={index} label={step.driver.action} onDone={onAdvance} />
+          <Swipe label={action} onDone={onAdvance} />
         </div>
       </div>
     </div>

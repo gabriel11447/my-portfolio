@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import NewTab from "@/components/NewTab";
 import { steps } from "@/data/ride";
+import { useCopy } from "@/i18n";
 import DispatchPanel from "./DispatchPanel";
 import DriverPhone from "./DriverPhone";
 import RiderPhone from "./RiderPhone";
@@ -14,59 +16,56 @@ import { useCar } from "./useCar";
  */
 export default function Ride() {
   const [index, setIndex] = useState(0);
+  // Nothing is announced until the visitor moves the trip.
+  const [driven, setDriven] = useState(false);
+  const { ride: words } = useCopy();
   const step = steps[index];
+  const says = words.steps[index];
   const car = useCar(step);
+
+  const { driver, rider, log } = says;
+  const news = words.announce(index + 1, steps.length, driver.title, rider.title, log);
 
   return (
     <section id="ride" className={`band ${styles.ride}`} aria-labelledby="ride-title">
       <div className="wrap">
-        <h2 id="ride-title">You&rsquo;re the driver. Take a ride.</h2>
-        <p className={styles.lede}>
-          Swipe on the driver&rsquo;s phone and the other two apps follow. I work on all three at
-          Driver Systems, and each step points out something I built.
-        </p>
+        <h2 id="ride-title">{words.title}</h2>
+        <p className={styles.lede}>{words.intro}</p>
 
         <p className="srOnly" aria-live="polite">
-          {`${step.driver.title}. ${step.log}.`}
+          {driven && news}
         </p>
 
         <div className={styles.stage}>
           <Surface
             className={styles.riderSlot}
-            name="Rider app"
-            detail="CO-OP Ride, React Native"
-            built={step.built.rider}
+            {...words.rider}
+            built={says.built.rider}
             href="https://apps.apple.com/us/app/co-op-ride/id6751411536"
           >
-            <RiderPhone step={step} car={car} />
+            <RiderPhone index={index} car={car} />
           </Surface>
           <Surface
             className={styles.driverSlot}
-            name="Driver app"
-            detail="CO-OP Driver, React Native and Expo"
-            built={step.built.driver}
+            {...words.driver}
+            built={says.built.driver}
             href="https://apps.apple.com/us/app/co-op-driver/id6503148780"
           >
             <DriverPhone
-              step={step}
               index={index}
               car={car}
-              onAdvance={() => setIndex((value) => (value + 1) % steps.length)}
+              onAdvance={() => {
+                setDriven(true);
+                setIndex((value) => (value + 1) % steps.length);
+              }}
             />
           </Surface>
-          <Surface
-            className={styles.dispatchSlot}
-            name="Dispatch panel"
-            detail="Internal tool, Next.js"
-            built={step.built.dispatch}
-          >
+          <Surface className={styles.dispatchSlot} {...words.dispatch} built={says.built.dispatch}>
             <DispatchPanel index={index} car={car} />
           </Surface>
         </div>
 
-        <p className={styles.note}>
-          Drawn for this page with a made-up trip. The real apps look different.
-        </p>
+        <p className={styles.note}>{words.note}</p>
       </div>
     </section>
   );
@@ -90,6 +89,7 @@ function Surface({ className, name, detail, built, href, children }: SurfaceProp
           {href ? (
             <a href={href} target="_blank" rel="noreferrer">
               {name}
+              <NewTab />
             </a>
           ) : (
             name

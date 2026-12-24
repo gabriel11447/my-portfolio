@@ -133,6 +133,18 @@
   stroke-width: 4;
 }
 
+// Open for as long as the longest of the five words.
+.shout {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 20%;
+  animation: shout 0.42s ease-out;
+}
+
+.shoutInside {
+  fill: #0a103c;
+}
+
 .vest {
   fill: var(--blue-3);
 }
@@ -414,5 +426,21 @@
 @keyframes tap {
   40% {
     transform: scale(1.09);
+  }
+}
+
+@keyframes shout {
+  0% {
+    opacity: 1;
+    transform: scale(0.7, 0.2);
+  }
+  25%,
+  65% {
+    opacity: 1;
+    transform: none;
+  }
+  99% {
+    opacity: 1;
+    transform: scale(0.8, 0.15);
   }
 }

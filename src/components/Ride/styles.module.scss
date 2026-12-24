@@ -1,7 +1,13 @@
 // Dark in both themes: the screens are the light in the room.
 .ride {
+  // Room at the end for the truck that carries on into the next section.
+  padding-bottom: 164px;
   background: var(--stage);
   color: #fff;
+
+  @media (max-width: 860px) {
+    padding-bottom: 108px;
+  }
 
   :focus-visible {
     outline-color: #8fd4ec;

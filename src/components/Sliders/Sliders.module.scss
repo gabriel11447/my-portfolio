@@ -1,0 +1,186 @@
+@use "../../styles/theme" as *;
+
+.sliders {
+  display: flex;
+  flex: none;
+}
+
+// The hit area is taller than the drawing.
+.slider {
+  display: grid;
+  place-items: center;
+  height: 44px;
+  padding: 4px 4px 0;
+  border: 0;
+  border-radius: 22px;
+  background: none;
+  color: #fff;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus-visible {
+    outline-color: #fff;
+    outline-offset: -2px;
+  }
+}
+
+// A road with the two places it goes to, and the red marker on one of them.
+.road {
+  position: relative;
+  display: flex;
+  width: 64px;
+  height: 32px;
+  padding: 3px;
+  border-radius: 16px;
+  background:
+    linear-gradient(90deg, #7d86a6 50%, transparent 0) 5px 50% / 8px 2px repeat-x content-box,
+    #2c324a;
+
+  b {
+    position: relative;
+    flex: 1;
+    padding-top: 3px;
+    border-radius: 13px;
+    background: #2c324a;
+    font-size: 0.8125rem;
+    font-weight: 800;
+    line-height: 23px;
+    text-align: center;
+    color: #c3cbe2;
+    transition:
+      color 0.2s,
+      background-color 0.2s;
+  }
+
+  i {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 29px;
+    height: 26px;
+    border: 2px solid #fff;
+    border-radius: 13px;
+    background: #d1153a;
+    transition: translate 0.4s cubic-bezier(0.4, 1.35, 0.5, 1);
+  }
+
+  &[data-lang="pt-BR"] i {
+    translate: 29px 0;
+  }
+
+  &[data-lang="en"] b:nth-of-type(1),
+  &[data-lang="pt-BR"] b:nth-of-type(2) {
+    background: transparent;
+    color: #fff;
+  }
+}
+
+// The hero's city from far away, with the sun or the moon over it.
+.sky {
+  width: 64px;
+  height: 32px;
+  border-radius: 16px;
+  background: #8fd4ec;
+  transition: background-color 0.4s;
+
+  @include night {
+    background: #243189;
+  }
+}
+
+.stars {
+  fill: #fff;
+  opacity: 0;
+  transition: opacity 0.4s;
+
+  @include night {
+    opacity: 1;
+  }
+}
+
+.cloud {
+  fill: #fff;
+  transition:
+    opacity 0.4s,
+    translate 0.4s;
+
+  @include night {
+    opacity: 0;
+    translate: 10px 0;
+  }
+}
+
+.skyline {
+  fill: #fff;
+  transition: fill 0.4s;
+
+  @include night {
+    fill: #0e1647;
+  }
+}
+
+.windows {
+  fill: none;
+  stroke: #a9b8da;
+  stroke-width: 1.6;
+
+  @include night {
+    stroke: #ffc94d;
+  }
+}
+
+.orb {
+  translate: 17px 14px;
+  transition: translate 0.45s cubic-bezier(0.4, 1.35, 0.5, 1);
+
+  @include night {
+    translate: 47px 14px;
+  }
+}
+
+.sun {
+  fill: #ffc94d;
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.moon,
+.crater {
+  opacity: 0;
+  transition: opacity 0.3s;
+
+  @include night {
+    opacity: 1;
+  }
+}
+
+.moon {
+  fill: #eaeefa;
+}
+
+.crater {
+  fill: #b4c0e6;
+}
+
+.slider:hover {
+  .sun,
+  .moon {
+    stroke: #fff;
+    stroke-width: 3;
+  }
+
+  .road i {
+    background: #e51c44;
+  }
+}
+
+@media (forced-colors: active) {
+  .road,
+  .sky {
+    border: 1px solid ButtonText;
+  }
+
+  .road i {
+    background: Highlight;
+  }
+}

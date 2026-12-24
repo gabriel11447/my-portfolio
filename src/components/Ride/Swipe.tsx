@@ -6,7 +6,8 @@ const FINISH = 0.72;
 
 /**
  * Slide-to-confirm control. A plain click or the Enter key also works, so it
- * never depends on being able to drag.
+ * never depends on being able to drag. The same button stays for every step, so
+ * the keyboard and screen readers keep their place.
  */
 export default function Swipe({ label, onDone }: { label: string; onDone: () => void }) {
   const track = useRef<HTMLButtonElement>(null);
@@ -37,7 +38,7 @@ export default function Swipe({ label, onDone }: { label: string; onDone: () => 
     startX.current = null;
     setHolding(false);
     if (offset >= range() * FINISH) onDone();
-    else setOffset(0);
+    setOffset(0);
   };
 
   return (

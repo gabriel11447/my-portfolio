@@ -1,0 +1,560 @@
+@use "../../styles/theme" as *;
+
+// No height of its own: the window hangs up from the line between two sections.
+.seam {
+  --scale: 1;
+  --reach: 0.24;
+
+  position: relative;
+  z-index: 1;
+  height: 0;
+  pointer-events: none;
+}
+
+.window {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 200px;
+  overflow: clip;
+  view-timeline: --seam block;
+}
+
+.wide {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 2880px;
+  max-width: none;
+  margin-left: -1440px;
+  scale: var(--scale);
+  transform-origin: 50% 100%;
+}
+
+.paper {
+  fill: var(--paper);
+}
+
+// `--reach` is how much of the turning road is on screen to each side of the middle.
+@media (max-width: 860px) {
+  .seam {
+    --scale: 0.62;
+    --reach: 0.16;
+  }
+}
+
+@media (min-width: 1500px) {
+  .seam {
+    --reach: 0.36;
+  }
+}
+
+// Skyline -----------------------------------------------------------------------------
+
+.far {
+  fill: color-mix(in srgb, var(--stage) 55%, var(--sea-deep));
+
+  @include night {
+    fill: #131b50;
+  }
+}
+
+.near {
+  fill: var(--stage);
+}
+
+.lit {
+  stroke: #ffc94d;
+  stroke-width: 5;
+}
+
+// Delivery ----------------------------------------------------------------------------
+
+// Half the screen, in the units of a drawing that may be scaled down.
+.truck,
+.car,
+.ferry {
+  --half: calc(50vw / var(--scale));
+}
+
+.truck {
+  offset-distance: calc(1440px + var(--half) * 0.45);
+}
+
+.spokes {
+  stroke: #a9b8da;
+  stroke-width: 2.5;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+// Globe -------------------------------------------------------------------------------
+
+.globe {
+  position: absolute;
+  right: -6%;
+  bottom: 0;
+  left: -6%;
+  height: clamp(44px, 7vw, 100px);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  background: #2b44d8;
+  transform-origin: 50% 100%;
+}
+
+// The plane hangs from a point far below the page and swings around it.
+.flight {
+  position: absolute;
+  bottom: clamp(58px, 8.5vw, 124px);
+  left: 50%;
+  width: 0;
+  transform-origin: 50% calc(100% + 170vw);
+  rotate: 6deg;
+
+  svg {
+    max-width: none;
+    margin-left: -34px;
+    scale: calc(0.35 + var(--scale) * 0.65);
+  }
+}
+
+.plane {
+  fill: var(--ink);
+}
+
+// Folds -------------------------------------------------------------------------------
+
+.folds {
+  position: absolute;
+  bottom: -34px;
+  left: 50%;
+  display: flex;
+  width: 2880px;
+  height: 104px;
+  margin-left: -1440px;
+  scale: var(--scale);
+  transform-origin: 50% calc(100% - 34px);
+
+  i {
+    --street: #fff;
+    --block: #e2e8f4;
+    --shadow: 6%;
+
+    flex: none;
+    width: 180px;
+    background:
+      linear-gradient(rgb(14 22 71 / var(--shadow)), rgb(14 22 71 / var(--shadow))),
+      linear-gradient(var(--street) 16px, transparent 0) 0 24px / 100% 60px,
+      linear-gradient(90deg, var(--street) 16px, transparent 0) 22px 0 / 60px 100%,
+      var(--block);
+    transform: skewY(6deg);
+
+    @include night {
+      --street: #2a3784;
+      --block: #17205c;
+    }
+  }
+
+  i:nth-child(even) {
+    --shadow: 0%;
+
+    transform: skewY(-6deg);
+  }
+}
+
+// Foldaway ----------------------------------------------------------------------------
+
+.foldaway {
+  position: absolute;
+  bottom: -34px;
+  left: 50%;
+  display: flex;
+  width: 2880px;
+  height: 66px;
+  margin-left: -1440px;
+  scale: var(--scale);
+  transform-origin: 50% calc(100% - 34px);
+
+  // Paper below, and above it the shade of the fold on the map.
+  i {
+    position: relative;
+    flex: none;
+    width: 180px;
+    background: var(--paper);
+    transform: skewY(-9deg);
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -96px 0 100%;
+      background: linear-gradient(transparent, rgb(14 22 71 / 0.12));
+    }
+  }
+
+  i:nth-child(even) {
+    transform: skewY(9deg);
+
+    &::before {
+      display: none;
+    }
+  }
+}
+
+// Turnoff -----------------------------------------------------------------------------
+
+.road,
+.driven {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 10;
+}
+
+.driven {
+  stroke: var(--link);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0.4;
+}
+
+.car {
+  offset-distance: 60%;
+}
+
+// Ropes -------------------------------------------------------------------------------
+
+.rope {
+  position: absolute;
+  bottom: -56px;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  overflow: visible;
+  transform-origin: 50% 0;
+  transform: scaleY(0.16);
+
+  path {
+    fill: none;
+    stroke: #c21a3e;
+    stroke-width: 11;
+    vector-effect: non-scaling-stroke;
+  }
+
+  &[data-tone="red"] {
+    bottom: 4px;
+  }
+
+  &[data-tone="white"] {
+    bottom: -26px;
+
+    path {
+      stroke: #b4c0e6;
+    }
+  }
+
+  &[data-tone="blue"] path {
+    stroke: #3f56e0;
+  }
+}
+
+.seam[data-kind="ropes"] .window {
+  overflow: visible;
+  overflow-x: clip;
+}
+
+// Waves -------------------------------------------------------------------------------
+
+.back {
+  fill: var(--sea-deep);
+  opacity: 0.55;
+
+  @include night {
+    fill: #2b44d8;
+  }
+}
+
+.front {
+  fill: var(--sea);
+}
+
+// Ferry -------------------------------------------------------------------------------
+
+.crest {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 5;
+  opacity: 0.75;
+
+  @include night {
+    stroke: #3a50e6;
+  }
+}
+
+.water {
+  fill: var(--sea);
+}
+
+.mast {
+  @include night {
+    stroke: #aab6dc;
+  }
+}
+
+.ferry {
+  transform: translate(calc(1440px + var(--half) * 0.4), 92px);
+}
+
+.roll {
+  transform-origin: 0 0;
+}
+
+// In step with the scroll ---------------------------------------------------------------
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .far,
+    .near,
+    .truck,
+    .spokes,
+    .globe,
+    .flight,
+    .folds i,
+    .foldaway i,
+    .driven,
+    .car,
+    .rope,
+    .back,
+    .front,
+    .ferry,
+    .roll {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --seam;
+    }
+
+    .far {
+      animation-name: rise-far;
+      animation-range: entry 0% contain 75%;
+    }
+
+    .near {
+      animation-name: rise-near;
+      animation-range: entry 0% contain 60%;
+    }
+
+    .truck {
+      animation-name: haul;
+      animation-range: entry 20% exit 60%;
+    }
+
+    .spokes {
+      animation-name: spin;
+      animation-range: entry 20% exit 60%;
+    }
+
+    .globe {
+      animation-name: curve;
+      animation-range: entry 0% contain 55%;
+    }
+
+    .flight {
+      animation-name: fly;
+      animation-range: entry 30% exit 40%;
+    }
+
+    .folds i {
+      animation-name: unfold-odd;
+      animation-range: entry 10% contain 100%;
+
+      &:nth-child(even) {
+        animation-name: unfold-even;
+      }
+    }
+
+    .foldaway i {
+      animation-name: fold-odd;
+      animation-range: entry 0% contain 90%;
+
+      &:nth-child(even) {
+        animation-name: fold-even;
+      }
+    }
+
+    .driven {
+      animation-name: follow;
+      animation-range: entry 20% exit 70%;
+    }
+
+    .car {
+      animation-name: turn-off;
+      animation-range: entry 20% exit 70%;
+    }
+
+    .rope {
+      animation-name: tighten;
+      animation-timing-function: ease-out;
+      animation-range: entry 10% contain 90%;
+    }
+
+    .back {
+      animation-name: drift-back;
+      animation-range: cover;
+    }
+
+    .front {
+      animation-name: drift-front;
+      animation-range: cover;
+    }
+
+    .ferry {
+      animation-name: cross;
+      animation-range: entry 10% exit 80%;
+    }
+
+    .roll {
+      animation-name: roll;
+      animation-range: entry 10% exit 80%;
+    }
+  }
+}
+
+@keyframes rise-far {
+  from {
+    transform: translate(-40px, 100%);
+  }
+}
+
+@keyframes rise-near {
+  from {
+    transform: translate(40px, 100%);
+  }
+}
+
+@keyframes haul {
+  from {
+    offset-distance: calc(1440px - var(--half) - 80px);
+  }
+  to {
+    offset-distance: calc(1440px + var(--half) + 100px);
+  }
+}
+
+@keyframes spin {
+  to {
+    rotate: 1440deg;
+  }
+}
+
+@keyframes curve {
+  from {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes fly {
+  from {
+    rotate: -17deg;
+  }
+  to {
+    rotate: 18deg;
+  }
+}
+
+@keyframes unfold-odd {
+  from {
+    transform: skewY(19deg);
+  }
+  to {
+    transform: skewY(2deg);
+  }
+}
+
+@keyframes unfold-even {
+  from {
+    transform: skewY(-19deg);
+  }
+  to {
+    transform: skewY(-2deg);
+  }
+}
+
+@keyframes fold-odd {
+  from {
+    transform: skewY(-1deg);
+  }
+  to {
+    transform: skewY(-15deg);
+  }
+}
+
+@keyframes fold-even {
+  from {
+    transform: skewY(1deg);
+  }
+  to {
+    transform: skewY(15deg);
+  }
+}
+
+// The car and the line behind it cover the part of the road that is on screen.
+@keyframes follow {
+  from {
+    stroke-dashoffset: calc(0.5 + var(--reach));
+  }
+  to {
+    stroke-dashoffset: calc(0.5 - var(--reach));
+  }
+}
+
+@keyframes turn-off {
+  from {
+    offset-distance: calc(50% - var(--reach) * 100%);
+  }
+  to {
+    offset-distance: calc(50% + var(--reach) * 100%);
+  }
+}
+
+@keyframes tighten {
+  from {
+    transform: scaleY(1.5);
+  }
+}
+
+@keyframes drift-back {
+  from {
+    transform: translateX(-160px);
+  }
+  to {
+    transform: translateX(160px);
+  }
+}
+
+@keyframes drift-front {
+  from {
+    transform: translateX(120px);
+  }
+  to {
+    transform: translateX(-120px);
+  }
+}
+
+@keyframes cross {
+  from {
+    transform: translate(calc(1440px - var(--half) - 80px), 92px);
+  }
+  to {
+    transform: translate(calc(1440px + var(--half) + 80px), 92px);
+  }
+}
+
+@keyframes roll {
+  0%,
+  40%,
+  80% {
+    rotate: -3deg;
+  }
+  20%,
+  60%,
+  100% {
+    rotate: 3deg;
+  }
+}

@@ -4,6 +4,8 @@
   top: 14px;
   left: 50%;
   z-index: 20;
+  display: flex;
+  gap: 6px;
   width: max-content;
   max-width: calc(100vw - 24px);
   padding: 4px 10px 10px;
@@ -11,6 +13,11 @@
   background: #000;
   color: #fff;
   transform: translateX(-50%);
+}
+
+// It stays put while the page changes language or theme behind it.
+:global([data-transition]) .island {
+  view-transition-name: island;
 }
 
 .toggle {
@@ -69,17 +76,19 @@
 
 @media (max-width: 860px) {
   .island {
-    width: min(340px, calc(100vw - 32px));
-    padding: 0 8px 8px;
+    flex-wrap: wrap;
+    gap: 0 2px;
+    width: min(380px, calc(100vw - 24px));
+    padding: 4px 8px 12px;
   }
 
   .toggle {
     display: flex;
     align-items: center;
+    flex: 1;
     gap: 10px;
-    width: 100%;
-    min-height: 46px;
-    padding: 6px 10px 2px;
+    min-height: 44px;
+    padding: 4px 4px 0 10px;
     border: 0;
     border-radius: 24px;
     background: none;
@@ -102,23 +111,28 @@
   }
 
   .label {
-    flex: 1;
-    overflow: hidden;
-    font-weight: 700;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
+    b,
+    small {
+      display: block;
+      overflow: hidden;
+      line-height: 1.25;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
 
-  .left {
-    flex: none;
-    font-size: 0.875rem;
-    color: #b9c0d9;
+    small {
+      font-size: 0.8125rem;
+      color: #b9c0d9;
+    }
   }
 
   .stops {
     display: none;
+    // Under the row with the sliders, though it comes before them.
+    order: 1;
+    flex: 1 0 100%;
     flex-direction: column;
-    padding: 4px 0 10px;
+    padding: 4px 0 6px;
 
     a {
       min-height: 46px;
@@ -137,5 +151,17 @@
   from {
     opacity: 0;
     transform: translateY(-8px);
+  }
+}
+
+// The narrowest phones: the whole name still fits beside the sliders.
+@media (max-width: 350px) {
+  .toggle {
+    padding-left: 8px;
+    font-size: 0.8125rem;
+  }
+
+  .dot {
+    display: none;
   }
 }

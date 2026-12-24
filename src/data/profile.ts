@@ -1,20 +1,10 @@
 export const profile = {
   name: "Gabriel de Carvalho",
   handle: "gabriel11447",
-  role: "Software Engineer at Driver Systems",
   url: "https://gabriel11447.vercel.app",
   github: "https://github.com/gabriel11447",
   linkedin: "https://linkedin.com/in/gabriel11447",
-  description:
-    "Software engineer building the rider app, the driver app and the dispatch panel behind driver-owned rideshare at Driver Systems.",
 };
 
-/** The page's sections, in order. The navigation is built from this list. */
-export const stops = [
-  { id: "ride", label: "Take a ride" },
-  { id: "shipped", label: "Just shipped" },
-  { id: "career", label: "Career" },
-  { id: "projects", label: "Side projects" },
-  { id: "play", label: "Off the clock" },
-  { id: "contact", label: "Contact" },
-] as const;
+/** The sections in the navigation, in the order of the page. */
+export const stops = ["ride", "shipped", "career", "projects", "play", "contact"] as const;

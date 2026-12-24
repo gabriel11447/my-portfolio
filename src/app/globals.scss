@@ -40,33 +40,48 @@
   --column: 1180px;
 }
 
+// Night, when the system says so or the slider does. The modules have a mixin for
+// the same two cases in styles/theme.scss.
+@mixin night {
+  --ink: #eaeefa;
+  --ink-soft: #aab6dc;
+  --paper: #121b54;
+  --line: #2f3c8d;
+  --link: #a9bbff;
+
+  --sea: #0e1647;
+  --sea-deep: #0a1038;
+  --land: #1c2769;
+  --land-edge: #131b50;
+  --park: #1c4f5a;
+  --park-edge: #143b48;
+  --tree: #2a7d62;
+  --tree-lit: #379673;
+  --route: #eaeefa;
+  --route-case: #3a50e6;
+  --hot-2: #2b44d8;
+  --stage: #090e33;
+
+  --roof: #4355b8;
+  --wall-lit: #303f9b;
+  --wall-dark: #222e7c;
+  --glass: #ffe3a1;
+  --shade: rgb(4 7 30 / 0.4);
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
-    --ink: #eaeefa;
-    --ink-soft: #aab6dc;
-    --paper: #121b54;
-    --line: #2f3c8d;
-    --link: #a9bbff;
-
-    --sea: #0e1647;
-    --sea-deep: #0a1038;
-    --land: #1c2769;
-    --land-edge: #131b50;
-    --park: #1c4f5a;
-    --park-edge: #143b48;
-    --tree: #2a7d62;
-    --tree-lit: #379673;
-    --route: #eaeefa;
-    --route-case: #3a50e6;
-    --hot-2: #2b44d8;
-    --stage: #090e33;
-
-    --roof: #4355b8;
-    --wall-lit: #303f9b;
-    --wall-dark: #222e7c;
-    --glass: #ffe3a1;
-    --shade: rgb(4 7 30 / 0.4);
+  :root:not([data-theme="light"]) {
+    @include night;
   }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  @include night;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
 }
 
 *,
@@ -157,7 +172,12 @@ svg {
 }
 
 .band {
-  padding-block: clamp(104px, 9vw, 128px) clamp(64px, 9vw, 128px);
+  padding-block: clamp(104px, 9vw, 128px) 64px;
+
+  // Room at the end for the drawing that leads into the next section.
+  @media (min-width: 861px) {
+    padding-bottom: clamp(108px, 9vw, 128px);
+  }
 }
 
 .lede {
@@ -234,4 +254,57 @@ svg {
     animation: none !important;
     transition: none !important;
   }
+}
+
+// Changing language: the words slide over. Changing theme: the new light spreads
+// from the slider. The navigation holds still in both.
+@keyframes leave {
+  to {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+
+@keyframes spread {
+  from {
+    clip-path: circle(0 at var(--from-x) var(--from-y));
+  }
+  to {
+    clip-path: circle(150vmax at var(--from-x) var(--from-y));
+  }
+}
+
+:root[data-transition="language"] {
+  &::view-transition-old(root) {
+    animation: leave 0.2s ease-in both;
+  }
+
+  &::view-transition-new(root) {
+    animation: enter 0.35s 0.12s ease-out both;
+  }
+}
+
+:root[data-transition="theme"] {
+  &::view-transition-old(root) {
+    animation: none;
+  }
+
+  &::view-transition-new(root) {
+    animation: spread 0.75s ease-in-out both;
+  }
+}
+
+::view-transition-old(island) {
+  display: none;
+}
+
+::view-transition-new(island) {
+  animation: none;
 }

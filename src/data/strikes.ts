@@ -5,16 +5,15 @@ export interface StrikeInfo {
   /** What the trainer shouts, in Thai script and as it is usually romanized. */
   thai: string;
   call: string;
-  english: string;
 }
 
 /** In the order of the buttons, which is also keys 1 to 5. */
 export const strikes: StrikeInfo[] = [
-  { id: "mat", thai: "หมัด", call: "Mat", english: "Punch" },
-  { id: "sok", thai: "ศอก", call: "Sok", english: "Elbow" },
-  { id: "khao", thai: "เข่า", call: "Khao", english: "Knee" },
-  { id: "te", thai: "เตะ", call: "Te", english: "Kick" },
-  { id: "teep", thai: "ถีบ", call: "Teep", english: "Push kick" },
+  { id: "mat", thai: "หมัด", call: "Mat" },
+  { id: "sok", thai: "ศอก", call: "Sok" },
+  { id: "khao", thai: "เข่า", call: "Khao" },
+  { id: "te", thai: "เตะ", call: "Te" },
+  { id: "teep", thai: "ถีบ", call: "Teep" },
 ];
 
 export const strikeById = Object.fromEntries(

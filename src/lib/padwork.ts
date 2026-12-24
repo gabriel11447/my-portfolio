@@ -6,6 +6,8 @@ import { strikes, type Strike } from "@/data/strikes";
  */
 
 export const ROUND_MS = 30_000;
+/** A slow round is longer too, so it holds about as many strikes. */
+export const SLOW_ROUND_MS = 60_000;
 export type Outcome = "clean" | "hit" | "wrong" | "late";
 
 export interface Round {
@@ -30,7 +32,7 @@ export interface Round {
 export type Action =
   | { type: "bell"; rolls: number[] }
   | { type: "begin"; rolls: number[] }
-  | { type: "strike"; strike: Strike; took: number }
+  | { type: "strike"; strike: Strike; took: number; clean: boolean }
   | { type: "late" }
   | { type: "next"; rolls: number[] }
   | { type: "end" }
@@ -53,12 +55,9 @@ export const idle: Round = {
   times: noTimes(),
 };
 
-/**
- * How long a strike stays open. It tightens with every one that lands, unless
- * the player asked for less motion: then the pace stays easy.
- */
-export function windowFor(landed: number, calm = false): number {
-  return calm ? 3200 : Math.max(1000, 2600 - landed * 60);
+/** How long a strike stays open. It tightens with every one that lands, except at the slow pace. */
+export function windowFor(landed: number, slow = false): number {
+  return slow ? 6000 : Math.max(1000, 2600 - landed * 60);
 }
 
 export function shuffled(rolls: number[]): Strike[] {
@@ -125,7 +124,7 @@ export function reduce(state: Round, action: Action): Round {
         last: {
           id: state.turn,
           strike: asked,
-          outcome: action.took < windowFor(state.landed) * 0.4 ? "clean" : "hit",
+          outcome: action.clean ? "clean" : "hit",
           asked,
         },
         times: { ...state.times, [asked]: [...state.times[asked], action.took] },
@@ -167,25 +166,25 @@ export function reduce(state: Round, action: Action): Round {
   }
 }
 
+export interface Summary {
+  average: number | null;
+  /** The strike to work on. */
+  slowest: Strike | null;
+  rank: "ajarn" | "kru" | "nakMuay" | "warmUp";
+}
+
 const mean = (values: number[]) => values.reduce((sum, value) => sum + value, 0) / values.length;
 
-export function summarize({ times, landed }: Round) {
+export function summarize({ times, landed }: Round): Summary {
   const used = strikes
     .filter(({ id }) => times[id].length > 0)
-    .map(({ id, english }) => ({ english, average: mean(times[id]) }))
+    .map(({ id }) => ({ id, average: mean(times[id]) }))
     .sort((a, b) => b.average - a.average);
   const all = Object.values(times).flat();
 
   return {
     average: all.length > 0 ? mean(all) : null,
-    slowest: used.length > 1 ? used[0] : null,
-    rank:
-      landed >= 34
-        ? "Ajarn: a master."
-        : landed >= 24
-          ? "Kru: a teacher."
-          : landed >= 12
-            ? "Nak muay: a fighter."
-            : "Good warm-up.",
+    slowest: used.length > 1 ? used[0].id : null,
+    rank: landed >= 34 ? "ajarn" : landed >= 24 ? "kru" : landed >= 12 ? "nakMuay" : "warmUp",
   };
 }

@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { strikes, type Strike } from "@/data/strikes";
-import { idle, reduce, ROUND_MS, windowFor } from "@/lib/padwork";
-import { bell, thwack } from "@/lib/thwack";
+import { idle, reduce, ROUND_MS, SLOW_ROUND_MS, windowFor } from "@/lib/padwork";
+import { bell, call, hush, loadVoice, thwack } from "@/lib/sound";
+import { prefersStill } from "@/lib/transition";
 
 const BEST_KEY = "padwork-best";
 const rolls = () => Array.from({ length: strikes.length }, Math.random);
@@ -18,20 +19,26 @@ function readBest() {
 export default function usePadWork() {
   const [round, dispatch] = useReducer(reduce, idle);
   const [seconds, setSeconds] = useState(ROUND_MS / 1000);
-  const [sound, setSound] = useState(false);
+  const [sound, setSound] = useState(true);
   const [best, setBest] = useState(0);
-  const [calm, setCalm] = useState(false);
+  // Off until someone presses the button. Until then less motion means a slow round.
+  const [slow, setSlow] = useState<boolean | null>(null);
   const askedAt = useRef(0);
   const { phase, turn, open, landed } = round;
-  const limit = windowFor(landed, calm);
+  const limit = windowFor(landed, slow ?? false);
+  const length = slow ? SLOW_ROUND_MS : ROUND_MS;
 
   const start = useCallback(() => {
-    if (sound) bell();
+    if (sound) {
+      loadVoice();
+      bell();
+    }
+    const pace = slow ?? prefersStill();
     setBest(readBest());
-    setCalm(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    setSeconds(ROUND_MS / 1000);
+    setSlow(pace);
+    setSeconds((pace ? SLOW_ROUND_MS : ROUND_MS) / 1000);
     dispatch({ type: "bell", rolls: rolls() });
-  }, [sound]);
+  }, [sound, slow]);
 
   const stop = useCallback(() => dispatch({ type: "stop" }), []);
 
@@ -40,8 +47,14 @@ export default function usePadWork() {
       if (phase === "bell" || (phase === "round" && !open)) return;
       const took = performance.now() - askedAt.current;
       const lands = phase !== "round" || round.combo[round.at] === id;
-      if (sound && lands) thwack(phase === "round" && took < limit * 0.4);
-      dispatch({ type: "strike", strike: id, took });
+      const clean = phase === "round" && took < limit * 0.4;
+      if (sound && lands) thwack(clean);
+      // Outside a round a button says its own word, which is how you learn them.
+      if (sound && phase !== "round") {
+        loadVoice();
+        call(id);
+      }
+      dispatch({ type: "strike", strike: id, took, clean });
     },
     [phase, open, limit, round.combo, round.at, sound],
   );
@@ -56,7 +69,7 @@ export default function usePadWork() {
     if (phase !== "round") return;
     const began = performance.now();
     const clock = setInterval(() => {
-      const left = ROUND_MS - (performance.now() - began);
+      const left = length - (performance.now() - began);
       setSeconds(Math.max(0, Math.ceil(left / 1000)));
       if (left <= 0) dispatch({ type: "end" });
     }, 200);
@@ -67,7 +80,14 @@ export default function usePadWork() {
       clearInterval(clock);
       document.removeEventListener("visibilitychange", onHide);
     };
-  }, [phase]);
+  }, [phase, length]);
+
+  // The trainer shouts every strike as it opens.
+  const asked = phase === "round" && open ? round.combo[round.at] : null;
+  useEffect(() => {
+    if (asked && sound) call(asked);
+    // `turn` is here so that the same strike twice in a row is shouted twice.
+  }, [asked, turn, sound]);
 
   // An open call runs out. A closed one shows what happened, then the next opens.
   const outcome = round.last?.outcome;
@@ -85,6 +105,7 @@ export default function usePadWork() {
 
   useEffect(() => {
     if (phase !== "done") return;
+    hush();
     if (sound) bell();
     try {
       localStorage.setItem(BEST_KEY, String(Math.max(readBest(), landed)));
@@ -105,5 +126,17 @@ export default function usePadWork() {
     return () => window.removeEventListener("keydown", onKey);
   }, [phase, strike, stop]);
 
-  return { round, seconds, limit, best, sound, setSound, start, stop, strike };
+  return {
+    round,
+    seconds,
+    limit,
+    best,
+    sound,
+    setSound,
+    slow: slow ?? false,
+    setSlow,
+    start,
+    stop,
+    strike,
+  };
 }

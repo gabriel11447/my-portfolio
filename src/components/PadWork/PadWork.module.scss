@@ -17,6 +17,8 @@
   scroll-margin-block: 80px 60px;
   // The page is placed by hand when a round starts and ends.
   overflow-anchor: none;
+  // Keeps the last row clear of the waves that follow.
+  margin-bottom: 36px;
 }
 
 // Intro, calls and result share one cell, so the page never jumps.
@@ -240,17 +242,38 @@
   }
 }
 
-.stop {
+.foot {
   grid-column: 1 / -1;
-  justify-self: start;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   min-height: 44px;
   margin-bottom: -44px;
-  padding: 10px 0 6px;
-  border: 0;
-  background: none;
   color: #c3cbea;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+
+  // Labels of their own, because the arms pass behind them.
+  button,
+  p {
+    border: 8px solid transparent;
+    border-inline-width: 0;
+    border-radius: 18px;
+    background: #0a1038 padding-box;
+    padding: 4px 12px 1px;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  p {
+    margin-left: auto;
+  }
+
+  button,
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 }
 
 @media (hover: none) {

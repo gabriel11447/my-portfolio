@@ -353,6 +353,7 @@ export const pt: Copy = {
     sound: { on: "Voz e som ligados", off: "Voz e som desligados" },
     pace: { slow: "Ritmo lento ligado", normal: "Ritmo lento desligado" },
     stop: "Parar o round",
+    voice: "Voz:",
     handsUp: "Guarda alta.",
     landed: "acertos",
     inARow: "seguidos",

@@ -7,8 +7,8 @@ export default function Career() {
       <div className="wrap">
         <h2 id="career-title">The route so far</h2>
         <p className="lede">
-          Since November 2022 I have made 3,464 commits and opened 311 pull requests at Driver
-          Systems, and I am the top contributor on all five apps I work on.
+          Since November 2022 I have made 3,464 commits and opened 311 pull requests on the rideshare
+          platform behind Driver Systems, and I am the top contributor on all five apps I work on.
         </p>
 
         <ol className={styles.route}>

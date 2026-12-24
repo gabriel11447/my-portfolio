@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { TO_DROPOFF, TO_PICKUP, type RideStep } from "@/data/ride";
 import { headingAt, nextTurn, pointAt, polylineLength, type Point } from "@/lib/polyline";
+import { prefersStill } from "@/lib/transition";
 
 const DRIVE_MS = 14000;
 const CATCH_UP_MS = 700;
@@ -19,8 +20,8 @@ export interface Car {
   minutes: number;
   /** 0 to 1 along the current leg. */
   progress: number;
-  /** Spoken-style instruction for the road ahead. */
-  instruction: string;
+  /** The next turn, or null when the way ahead is straight. */
+  turn: { side: "left" | "right"; feet: number } | null;
 }
 
 function targetFor({ leg }: RideStep) {
@@ -38,7 +39,7 @@ export function useCar(step: RideStep): Car {
     const to = targetFor(step);
     // A swipe can come before the car has arrived. Finish that leg first.
     const legStart = step.leg === "dropoff" ? Math.max(from, PICKUP_AT) : from;
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const still = prefersStill();
     const duration = step.moving ? DRIVE_MS : CATCH_UP_MS;
     const begin = performance.now();
     let frame = 0;
@@ -63,15 +64,15 @@ export function useCar(step: RideStep): Car {
 
   const leg = step.leg === "dropoff" ? TO_DROPOFF : TO_PICKUP;
   const turn = nextTurn(leg, travelled - start);
-  const feet = turn && Math.max(Math.round((turn.distance * FEET_PER_UNIT) / 100) * 100, 100);
 
   return {
     position: pointAt(ROUTE, travelled),
     heading: headingAt(ROUTE, travelled),
     minutes: Math.max(Math.ceil(step.minutes * (1 - progress)), step.moving ? 1 : 0),
     progress,
-    instruction: turn
-      ? `Turn ${turn.side} in ${feet?.toLocaleString("en-US")} ft`
-      : `${step.leg === "dropoff" ? "Drop-off" : "Pickup"} is straight ahead`,
+    turn: turn && {
+      side: turn.side,
+      feet: Math.max(Math.round((turn.distance * FEET_PER_UNIT) / 100) * 100, 100),
+    },
   };
 }

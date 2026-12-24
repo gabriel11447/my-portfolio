@@ -2,8 +2,10 @@
 
 import { Kanit } from "next/font/google";
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { FaHourglassHalf, FaVolumeMute, FaVolumeUp } from "react-icons/fa";
 import { strikeById, strikes } from "@/data/strikes";
-import { summarize } from "@/lib/padwork";
+import { useCopy } from "@/i18n";
+import { summarize, type Summary } from "@/lib/padwork";
 import Arena from "./Arena";
 import { Guard, Limb } from "./Limbs";
 import styles from "./PadWork.module.scss";
@@ -28,9 +30,12 @@ const BURST = Array.from({ length: 24 }, (_, i) => {
 
 /** A round of pad work, seen by the one throwing the strikes. */
 export default function PadWork() {
-  const { round, seconds, limit, best, sound, setSound, start, stop, strike } = usePadWork();
+  const { pads: words } = useCopy();
+  const game = usePadWork();
+  const { round, seconds, limit, best, sound, slow, start, stop, strike } = game;
   const arena = useRef<HTMLDivElement>(null);
   const startButton = useRef<HTMLButtonElement>(null);
+  const controls = useRef<HTMLDivElement>(null);
   const wasPlaying = useRef(false);
   const { phase, combo, at, turn, open, last, landed, streak, bestStreak, teaching } = round;
 
@@ -51,27 +56,59 @@ export default function PadWork() {
     }
   }, [playing, phase]);
 
-  // Ringing the bell removes the button that was pressed. When it comes back, so
-  // does the focus, unless it has moved on to something else.
+  // Ringing the bell removes the button that was pressed, so the focus goes to the
+  // strikes, where the number keys work. When the button comes back so does the
+  // focus, unless it has moved on to something else.
   useEffect(() => {
-    if (!playing && wasPlaying.current && document.activeElement === document.body) {
-      startButton.current?.focus({ preventScroll: true });
+    if (playing !== wasPlaying.current) {
+      const { activeElement } = document;
+      if (playing) controls.current?.focus({ preventScroll: true });
+      else if (activeElement === document.body || controls.current?.contains(activeElement)) {
+        startButton.current?.focus({ preventScroll: true });
+      }
     }
     wasPlaying.current = playing;
   }, [playing]);
 
+  const summary = phase === "done" ? summarize(round) : null;
+
+  // What a screen reader says. With the sound on it leaves the calls to the trainer.
+  const news = () => {
+    if (phase === "bell") return words.handsUp;
+    if (summary) return `${landed} ${words.score(landed)}. ${words.ranks[summary.rank]}`;
+    if (!asked) return "";
+    const { call } = strikeById[mistake && !open ? mistake.asked : asked];
+    if (mistake && !open) return words.correction(call, words.strikes[mistake.asked]);
+    if (!open) return "";
+    const key = strikes.findIndex(({ id }) => id === asked) + 1;
+    if (teaching) return words.lesson(call, words.strikes[asked], key);
+    return sound ? "" : call;
+  };
+
   const actions = (
     <div className={styles.actions}>
       <button type="button" className={styles.start} onClick={start} ref={startButton}>
-        {phase === "done" ? "Go again" : "Ring the bell"}
+        {phase === "done" ? words.again : words.start}
       </button>
       <button
         type="button"
         className={styles.sound}
-        aria-pressed={sound}
-        onClick={() => setSound(!sound)}
+        role="switch"
+        aria-checked={sound}
+        onClick={() => game.setSound(!sound)}
       >
-        Sound {sound ? "on" : "off"}
+        {sound ? <FaVolumeUp aria-hidden="true" /> : <FaVolumeMute aria-hidden="true" />}
+        {sound ? words.sound.on : words.sound.off}
+      </button>
+      <button
+        type="button"
+        className={styles.sound}
+        role="switch"
+        aria-checked={slow}
+        onClick={() => game.setSlow(!slow)}
+      >
+        <FaHourglassHalf aria-hidden="true" />
+        {slow ? words.pace.slow : words.pace.normal}
       </button>
     </div>
   );
@@ -85,11 +122,9 @@ export default function PadWork() {
       <div className={`wrap ${styles.grid}`} ref={arena}>
         <div className={styles.words}>
           <div className={styles.intro} hidden={phase !== "idle"}>
-            <h2 id="pads-title">One round on the pads</h2>
-            <p className={styles.text}>
-              I like Muay Thai, so here is a trainer to hit. The strikes are called in Thai: answer
-              with the right one before the ring closes. Try all five first, then ring the bell.
-            </p>
+            <h2 id="pads-title">{words.title}</h2>
+            <p className={styles.text}>{words.text}</p>
+            <p className="srOnly">{words.byEar}</p>
             {phase === "idle" && actions}
           </div>
 
@@ -97,14 +132,16 @@ export default function PadWork() {
             <div className={styles.hud}>
               <p className={styles.meters}>
                 <span>
-                  <b>0:{String(seconds).padStart(2, "0")}</b>
+                  <b>
+                    {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}
+                  </b>
                 </span>
                 <span>
-                  <b>{landed}</b> landed
+                  <b>{landed}</b> {words.landed}
                 </span>
                 {streak > 2 && (
                   <span className={styles.streak}>
-                    <b>{streak}</b> in a row
+                    <b>{streak}</b> {words.inARow}
                   </span>
                 )}
               </p>
@@ -115,9 +152,9 @@ export default function PadWork() {
               />
               <p className={styles.line}>
                 {phase === "bell"
-                  ? "Hands up."
+                  ? words.handsUp
                   : mistake && !open
-                    ? `${strikeById[mistake.asked].call} is the ${strikeById[mistake.asked].english.toLowerCase()}.`
+                    ? words.correction(strikeById[mistake.asked].call, words.strikes[mistake.asked])
                     : combo.map((id, i) => (
                         <span key={i} data-state={i < at ? "done" : i === at ? "now" : "next"}>
                           {strikeById[id].call}
@@ -127,9 +164,13 @@ export default function PadWork() {
             </div>
           )}
 
-          {phase === "done" && (
+          <p className="srOnly" aria-live="assertive">
+            {news()}
+          </p>
+
+          {summary && (
             <Result
-              {...summarize(round)}
+              {...summary}
               landed={landed}
               streak={bestStreak}
               best={best}
@@ -144,7 +185,7 @@ export default function PadWork() {
             key={shown ? `${turn}-${shown.outcome}` : "still"}
             className={shown ? (mistake ? scene.tap : scene.jolt) : undefined}
           >
-            <Trainer strike={held} />
+            <Trainer strike={held} shout={sound && (open || !playing) && held ? turn : null} />
           </g>
           {open && held && (
             <circle
@@ -172,8 +213,15 @@ export default function PadWork() {
           )}
         </svg>
 
-        <div className={styles.controls} role="group" aria-label="Strikes">
-          {strikes.map(({ id, english, thai, call }, i) => (
+        {/* During a round a screen reader should hand the number keys to the game. */}
+        <div
+          ref={controls}
+          className={styles.controls}
+          role={playing ? "application" : "group"}
+          aria-label={playing ? words.game : words.controls}
+          tabIndex={-1}
+        >
+          {strikes.map(({ id, thai, call }, i) => (
             <button
               key={id}
               type="button"
@@ -185,7 +233,8 @@ export default function PadWork() {
               onClick={(event) => event.detail === 0 && strike(id)}
             >
               <kbd aria-hidden="true">{i + 1}</kbd>
-              <span>{english}</span>
+              <span>{words.strikes[id]}</span>
+              {playing && <span className="srOnly">, {words.key(i + 1)}</span>}
               {!playing && (
                 <small>
                   <span lang="th">{thai}</span> {call}
@@ -196,7 +245,7 @@ export default function PadWork() {
         </div>
         {playing && (
           <button type="button" className={styles.stop} onClick={stop}>
-            Stop the round
+            {words.stop}
           </button>
         )}
       </div>
@@ -212,7 +261,7 @@ function Call({ thai, missed }: { thai: string; missed: boolean }) {
   );
 }
 
-interface ResultProps extends ReturnType<typeof summarize> {
+interface ResultProps extends Summary {
   landed: number;
   streak: number;
   best: number;
@@ -220,34 +269,36 @@ interface ResultProps extends ReturnType<typeof summarize> {
 }
 
 function Result({ landed, streak, best, average, slowest, rank, actions }: ResultProps) {
-  const seconds = (ms: number) => `${(ms / 1000).toFixed(2)} s`;
+  const { pads: words, tag } = useCopy();
+  const seconds = (ms: number) =>
+    `${(ms / 1000).toLocaleString(tag, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} s`;
 
   return (
-    <div className={styles.result} role="status">
+    <div className={styles.result}>
       <p className={styles.score}>
-        <b>{landed}</b> {landed === 1 ? "strike" : "strikes"} landed
+        <b>{landed}</b> {words.score(landed)}
       </p>
-      <p className={styles.rank}>{rank}</p>
+      <p className={styles.rank}>{words.ranks[rank]}</p>
       <dl>
         <div>
-          <dt>Best streak</dt>
+          <dt>{words.bestStreak}</dt>
           <dd>{streak}</dd>
         </div>
         {average !== null && (
           <div>
-            <dt>Average time</dt>
+            <dt>{words.average}</dt>
             <dd>{seconds(average)}</dd>
           </div>
         )}
         {slowest && (
           <div>
-            <dt>Work on your</dt>
-            <dd>{slowest.english.toLowerCase()}</dd>
+            <dt>{words.workOn}</dt>
+            <dd>{words.strikes[slowest].toLowerCase()}</dd>
           </div>
         )}
         {best > 0 && (
           <div>
-            <dt>{landed > best ? "Old record" : "Your record"}</dt>
+            <dt>{landed > best ? words.oldRecord : words.record}</dt>
             <dd>{best}</dd>
           </div>
         )}

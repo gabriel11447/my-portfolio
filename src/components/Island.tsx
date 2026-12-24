@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { stops } from "@/data/profile";
+import Sliders from "@/components/Sliders";
+import { profile, stops } from "@/data/profile";
+import { useCopy } from "@/i18n";
 import styles from "./Island.module.scss";
 
 /**
@@ -9,6 +11,7 @@ import styles from "./Island.module.scss";
  * where you are on the page. On small screens it expands to list every stop.
  */
 export default function Island() {
+  const { nav: words } = useCopy();
   const [current, setCurrent] = useState(-1);
   const [open, setOpen] = useState(false);
   const nav = useRef<HTMLElement>(null);
@@ -22,7 +25,7 @@ export default function Island() {
       const line = window.innerHeight * 0.4;
       const atEnd =
         window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-      const passed = stops.filter(({ id }) => {
+      const passed = stops.filter((id) => {
         const section = document.getElementById(id);
         return section && section.getBoundingClientRect().top <= line;
       }).length;
@@ -63,11 +66,11 @@ export default function Island() {
     };
   }, [open]);
 
-  const label = current < 0 ? "Gabriel de Carvalho" : stops[current].label;
+  const label = current < 0 ? profile.name : words.stops[stops[current]];
   const left = stops.length - 1 - current;
 
   return (
-    <nav ref={nav} className={styles.island} data-open={open} aria-label="Sections">
+    <nav ref={nav} className={styles.island} data-open={open} aria-label={words.label}>
       <button
         ref={toggle}
         type="button"
@@ -77,25 +80,27 @@ export default function Island() {
         onClick={() => setOpen((value) => !value)}
       >
         <span className={styles.dot} />
-        <span className={styles.label}>{label}</span>
-        <span className={styles.left}>
-          {left === 0 ? "Last stop" : left === 1 ? "1 stop left" : `${left} stops left`}
+        <span className={styles.label}>
+          <b>{label}</b>
+          <small>{words.stopsLeft(left)}</small>
         </span>
       </button>
 
       <ol id="stops" className={styles.stops}>
-        {stops.map(({ id, label: name }, i) => (
+        {stops.map((id, i) => (
           <li key={id}>
             <a
               href={`#${id}`}
               aria-current={i === current ? "location" : undefined}
               onClick={() => setOpen(false)}
             >
-              {name}
+              {words.stops[id]}
             </a>
           </li>
         ))}
       </ol>
+
+      <Sliders />
 
       <span className={styles.track} aria-hidden="true">
         <span className={styles.puck} />

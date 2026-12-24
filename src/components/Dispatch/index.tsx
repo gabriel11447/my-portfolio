@@ -8,6 +8,7 @@ import {
   drive,
   FIRST,
   isPickup,
+  minutesTo,
   newTrips,
   oneAtATime,
   place,
@@ -16,20 +17,22 @@ import {
   STOPS,
   type Stop,
 } from "@/lib/pool";
+import { useCopy } from "@/i18n";
 import { roundedPath } from "@/lib/polyline";
 import CityMap from "./CityMap";
 import styles from "./Dispatch.module.scss";
 
 const nameOf = (stop: Stop) => riders[riderOf(stop)];
-const task = (stop: Stop) => `${isPickup(stop) ? "Pick up" : "Drop off"} ${nameOf(stop)}`;
 
 /** A small version of the shared ride planner in the dispatch panel. */
 export default function Dispatch() {
+  const { dispatch: words } = useCopy();
   const [trips, setTrips] = useState(FIRST);
   const [order, setOrder] = useState<readonly Stop[]>([]);
   const [showBest, setShowBest] = useState(false);
   const [locked, setLocked] = useState<Stop | null>(null);
   const actions = useRef<HTMLDivElement>(null);
+  const map = useRef<HTMLDivElement>(null);
 
   const best = useMemo(() => bestRoute(trips), [trips]);
   const alone = useMemo(() => oneAtATime(trips), [trips]);
@@ -57,7 +60,16 @@ export default function Dispatch() {
     setOrder([]);
     setShowBest(false);
     setLocked(null);
+    // The button that was pressed goes away, so the keyboard moves to the map.
+    map.current?.querySelector("button")?.focus({ preventScroll: true });
   };
+
+  const undo = () => {
+    setOrder(order.slice(0, -1));
+    setLocked(null);
+  };
+
+  const task = (stop: Stop) => words[isPickup(stop) ? "pickUp" : "dropOff"](nameOf(stop));
 
   const legs = shown.map((stop, i) => {
     const from = i ? trips.stops[shown[i - 1]] : trips.car;
@@ -67,34 +79,32 @@ export default function Dispatch() {
   const [carX, carY] = place(trips.car);
 
   const status = () => {
-    if (locked !== null) return `${nameOf(locked)} isn't in the car yet. Pick them up first.`;
-    if (!order.length) return "Tap a round stop to pick someone up.";
-    const aboard = riding.length ? `${listed(riding)} in the car.` : "The car is empty.";
-    return `${aboard} ${mine} minutes so far.`;
+    if (locked !== null) return words.notYet(nameOf(locked));
+    return order.length ? words.progress(riding, mine) : words.begin;
   };
 
   return (
     <section id="dispatch" className={`band ${styles.dispatch}`} aria-labelledby="dispatch-title">
       <div className={`wrap ${styles.grid}`}>
         <div className={styles.panel}>
-          <h2 id="dispatch-title">Now you’re the dispatcher</h2>
-          <p className={styles.text}>
-            Three riders, one car. Tap the stops in the order you would drive them, and make it
-            quick.
-          </p>
+          <h2 id="dispatch-title">{words.title}</h2>
+          <p className={styles.text}>{words.text}</p>
 
-          <ol className={styles.slots} aria-label={showBest ? "Best route" : "Your route"}>
+          <ol className={styles.slots} aria-label={showBest ? words.bestRoute : words.yourRoute}>
             {STOPS.map((slot) => {
               const stop = shown[slot];
               return (
                 <li key={slot} data-filled={stop !== undefined}>
                   {stop === undefined ? (
-                    <span className={styles.empty}>{slot + 1}</span>
+                    <span className={styles.empty}>
+                      {slot + 1}
+                      <span className="srOnly">, {words.empty}</span>
+                    </span>
                   ) : (
                     <>
                       <Badge stop={stop} />
+                      <span className="srOnly">{task(stop)}, </span>
                       <small>{times[slot]} min</small>
-                      <span className="srOnly">{task(stop)}</span>
                     </>
                   )}
                 </li>
@@ -105,15 +115,16 @@ export default function Dispatch() {
           <div aria-live="polite" className={styles.status}>
             {done ? (
               <>
-                <h3>
-                  {extra
-                    ? `There's a route ${extra} minutes shorter.`
-                    : "That's the shortest route there is."}
-                </h3>
+                <h3>{extra ? words.shorter(extra) : words.solved}</h3>
                 <dl className={styles.bars}>
-                  <Bar name="Your route" minutes={mine} of={alone.minutes} tone="mine" />
-                  <Bar name="Best route" minutes={best.minutes} of={alone.minutes} tone="best" />
-                  <Bar name="One at a time" minutes={alone.minutes} of={alone.minutes} />
+                  <Bar name={words.yourRoute} minutes={mine} of={alone.minutes} tone="mine" />
+                  <Bar
+                    name={words.bestRoute}
+                    minutes={best.minutes}
+                    of={alone.minutes}
+                    tone="best"
+                  />
+                  <Bar name={words.oneAtATime} minutes={alone.minutes} of={alone.minutes} />
                 </dl>
               </>
             ) : (
@@ -125,42 +136,34 @@ export default function Dispatch() {
             {done ? (
               <>
                 <button type="button" className={styles.main} onClick={() => restart(newTrips())}>
-                  New trips
+                  {words.newTrips}
                 </button>
                 {extra > 0 && (
                   <button type="button" onClick={() => setShowBest(!showBest)}>
-                    {showBest ? "Show my route" : "Show the best route"}
+                    {showBest ? words.showMine : words.showBest}
                   </button>
                 )}
                 <button type="button" onClick={() => restart()}>
-                  Try again
+                  {words.again}
                 </button>
               </>
             ) : (
               <>
-                <button
-                  type="button"
-                  disabled={!order.length}
-                  onClick={() => {
-                    setOrder(order.slice(0, -1));
-                    setLocked(null);
-                  }}
-                >
-                  Undo
+                {/* Not `disabled`, which would drop the focus of whoever pressed them. */}
+                <button type="button" aria-disabled={!order.length} onClick={undo}>
+                  {words.undo}
                 </button>
-                <button type="button" disabled={!order.length} onClick={() => restart()}>
-                  Start over
+                <button type="button" aria-disabled={!order.length} onClick={() => restart()}>
+                  {words.restart}
                 </button>
               </>
             )}
           </div>
 
-          <p className={styles.note}>
-            I built the real version into our dispatch panel in September 2026.
-          </p>
+          <p className={styles.note}>{words.note}</p>
         </div>
 
-        <div className={styles.map}>
+        <div className={styles.map} role="group" aria-label={words.map} ref={map}>
           <svg viewBox="0 0 800 600" aria-hidden="true">
             <CityMap />
             <g data-best={showBest} className={styles.legs}>
@@ -206,15 +209,15 @@ export default function Dispatch() {
                 aria-disabled={!open}
                 aria-label={
                   turn >= 0
-                    ? `${task(stop)}, stop ${turn + 1}`
+                    ? words.visited(task(stop), turn + 1)
                     : open
-                      ? task(stop)
-                      : `${task(stop)}, after the pickup`
+                      ? words.away(task(stop), minutesTo(trips, order, stop))
+                      : words.locked(task(stop))
                 }
                 onClick={() => visit(stop)}
               >
                 <Badge stop={stop} />
-                {turn >= 0 && <i aria-hidden="true">{turn + 1}</i>}
+                {turn >= 0 && <i data-turn={turn + 1} aria-hidden="true" />}
               </button>
             );
           })}
@@ -257,8 +260,3 @@ function Bar({ name, minutes, of, tone }: BarProps) {
     </div>
   );
 }
-
-const listed = (names: readonly string[]) =>
-  names.length > 1
-    ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]} are`
-    : `${names[0]} is`;

@@ -1,0 +1,42 @@
+.contact {
+  padding-block: clamp(72px, 10vw, 150px);
+  background: linear-gradient(var(--sea), var(--sea-deep));
+
+  :global(.lede) {
+    color: var(--ink);
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.access {
+  display: flex;
+  gap: 18px;
+  max-width: 760px;
+  margin-top: clamp(48px, 7vw, 80px);
+  padding: 24px 28px 22px 24px;
+  border-radius: 28px;
+  background: var(--paper);
+  scroll-margin-top: 104px;
+
+  svg {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    color: var(--link);
+  }
+
+  h3 {
+    padding-top: 4px;
+    font-size: 1.375rem;
+  }
+
+  p {
+    margin-top: 8px;
+  }
+}

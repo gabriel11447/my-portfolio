@@ -1,6 +1,7 @@
 import { memo, type CSSProperties, type ReactNode } from "react";
 import { Box, UNIT } from "@/components/Iso";
 import type { Destination } from "@/data/destinations";
+import { useCopy } from "@/i18n";
 import { polygon } from "@/lib/iso";
 import type { Point } from "@/lib/polyline";
 import styles from "./City.module.scss";
@@ -122,13 +123,9 @@ const Ground = memo(function Ground() {
 });
 
 const Buildings = memo(function Buildings({ to }: { to: Destination }) {
+  const { hero } = useCopy();
   return (
-    <svg
-      className={styles.layer}
-      viewBox={BOX}
-      role="img"
-      aria-label="An illustrated city by the water. Its landmarks are a giant phone, a stack of containers, a control tower, steps up to a flag, a boxing ring and a map pin that holds Gabriel's photo."
-    >
+    <svg className={styles.layer} viewBox={BOX} role="img" aria-label={hero.city}>
       <defs>
         {HEIGHTS.map((height, i) => (
           <Building key={height} id={`building-${i}`} height={height} />

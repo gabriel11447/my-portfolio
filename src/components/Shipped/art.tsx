@@ -1,5 +1,6 @@
-import type { ReactNode } from "react";
+import type { ComponentType } from "react";
 import type { Art } from "@/data/shipped";
+import { useCopy } from "@/i18n";
 import { roundedPath } from "@/lib/polyline";
 import styles from "./art.module.scss";
 
@@ -57,6 +58,7 @@ const TRIP = roundedPath(
 );
 
 function SharedTrip() {
+  const { art } = useCopy().shipped;
   return (
     <>
       <clipPath id="trip-map">
@@ -83,7 +85,7 @@ function SharedTrip() {
         <rect x="14" y="14" width="124" height="32" rx="16" fill="#0e1647" />
         <circle cx="31" cy="30" r="4.500" fill="#32bd50" />
         <text x="43" y="35.500" className={styles.live}>
-          Sam’s trip
+          {art.trip}
         </text>
       </g>
     </>
@@ -103,6 +105,7 @@ function Stop({ x, y, time }: { x: number; y: number; time: string }) {
 }
 
 function LockScreen() {
+  const { art } = useCopy().shipped;
   return (
     <>
       <rect width="320" height="190" rx="18" fill="#1d2766" />
@@ -120,10 +123,10 @@ function LockScreen() {
       </text>
       <rect x="12" y="102" width="296" height="76" rx="18" fill="#fff" />
       <text x="28" y="127" className={styles.who}>
-        Marta is on the way
+        {art.onTheWay}
       </text>
       <text x="292" y="127" className={styles.plate}>
-        Silver Camry
+        {art.car}
       </text>
       <path d="M32 154H288" className={styles.track} />
       <path d="M32 154H288" pathLength="1" className={styles.done} />
@@ -137,7 +140,7 @@ function LockScreen() {
   );
 }
 
-const pictures: Record<Art, () => ReactNode> = {
+const pictures: Record<Art, ComponentType> = {
   "private-number": PrivateNumber,
   "shared-trip": SharedTrip,
   "lock-screen": LockScreen,

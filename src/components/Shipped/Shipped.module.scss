@@ -1,3 +1,8 @@
+// Room at the end for the plane that crosses into the next section.
+.shipped {
+  padding-bottom: clamp(116px, 13vw, 176px);
+}
+
 .top {
   display: flex;
   flex-wrap: wrap;

@@ -68,10 +68,19 @@
 }
 
 .sound {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-inline: 20px 22px;
   border-color: #5567c4;
   background: none;
 
-  &[aria-pressed="true"] {
+  svg {
+    flex: none;
+    margin-top: -4px;
+  }
+
+  &[aria-checked="true"] {
     border-color: #fff;
   }
 }
@@ -305,8 +314,15 @@
       min-height: 76px;
       padding-inline: 2px;
       border-radius: 18px;
-      font-size: 1rem;
+      font-size: clamp(0.75rem, 3.5vw, 1rem);
     }
+  }
+}
+
+// Too narrow for the number and the word.
+@media (max-width: 600px) {
+  .controls kbd {
+    display: none;
   }
 }
 

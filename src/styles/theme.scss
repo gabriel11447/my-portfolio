@@ -1,0 +1,13 @@
+/// Styles for the night theme, inside a CSS module: when the system is dark and
+/// nobody has said otherwise, or when the slider says so.
+@mixin night {
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) & {
+      @content;
+    }
+  }
+
+  :global(:root[data-theme="dark"]) & {
+    @content;
+  }
+}

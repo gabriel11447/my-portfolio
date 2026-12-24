@@ -1,17 +1,17 @@
+"use client";
+
 import type { CSSProperties } from "react";
-import { careerStops, toolbox } from "@/data/career";
+import { careerStops } from "@/data/career";
+import { useCopy } from "@/i18n";
 import styles from "./Career.module.scss";
 
 export default function Career() {
+  const { career: words, tag } = useCopy();
   return (
     <section id="career" className="band" aria-labelledby="career-title">
       <div className="wrap">
-        <h2 id="career-title">The route so far</h2>
-        <p className="lede">
-          I have been building with React Native since 2019. I joined Driver Systems in December
-          2022, where I have made 3,464 commits and opened 311 pull requests, and I am the top
-          contributor on all five apps I work on.
-        </p>
+        <h2 id="career-title">{words.title}</h2>
+        <p className="lede">{words.intro}</p>
 
         <div className={styles.route}>
           <div
@@ -26,27 +26,30 @@ export default function Career() {
             </svg>
           </div>
           <ol>
-            {careerStops.map(({ when, title, body, figure, unit }, i) => (
-              <li key={title} style={{ "--row": i + 1 } as CSSProperties}>
-                <p className={styles.when}>{when}</p>
-                <div className={styles.what}>
-                  <h3>{title}</h3>
-                  <p>{body}</p>
-                </div>
-                {figure && (
-                  <p className={styles.count}>
-                    <strong>{figure}</strong> {unit}
-                  </p>
-                )}
-              </li>
-            ))}
+            {careerStops.map(({ id, count, unit }, i) => {
+              const { when, title, body } = words.stops[id];
+              return (
+                <li key={id} style={{ "--row": i + 1 } as CSSProperties}>
+                  <p className={styles.when}>{when}</p>
+                  <div className={styles.what}>
+                    <h3>{title}</h3>
+                    <p>{body}</p>
+                  </div>
+                  {count && unit && (
+                    <p className={styles.count}>
+                      <strong>{count.toLocaleString(tag)}</strong> {words[unit]}
+                    </p>
+                  )}
+                </li>
+              );
+            })}
           </ol>
         </div>
 
         <div className={styles.toolbox}>
-          <h3>What I work with</h3>
+          <h3>{words.toolbox}</h3>
           <dl>
-            {toolbox.map(({ area, tools }) => (
+            {words.tools.map(({ area, tools }) => (
               <div key={area}>
                 <dt>{area}</dt>
                 <dd>{tools}</dd>
@@ -55,7 +58,7 @@ export default function Career() {
           </dl>
         </div>
 
-        <p className={styles.asOf}>Counts from GitHub, December 2026.</p>
+        <p className={styles.asOf}>{words.asOf}</p>
       </div>
     </section>
   );

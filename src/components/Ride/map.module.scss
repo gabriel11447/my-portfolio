@@ -1,0 +1,57 @@
+.ground {
+  fill: #e4eaf5;
+}
+
+.water {
+  fill: #8fd4ec;
+}
+
+.park {
+  fill: #b4e0ad;
+}
+
+.street,
+.avenue {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 9;
+}
+
+.avenue {
+  stroke-width: 15;
+}
+
+.routeCase,
+.routeIdle,
+.routeNow {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.routeCase {
+  stroke: #fff;
+  stroke-width: 14;
+}
+
+.routeIdle {
+  stroke: #7f90ea;
+  stroke-width: 8;
+}
+
+.routeNow {
+  stroke: #2b44d8;
+  stroke-width: 8;
+}
+
+.pickup {
+  fill: #fff;
+  stroke: #0e1647;
+  stroke-width: 5;
+}
+
+.dropoff {
+  fill: #e51c44;
+  stroke: #fff;
+  stroke-width: 3;
+}

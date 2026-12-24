@@ -1,0 +1,136 @@
+// Dark in both themes: the screens are the light in the room.
+.ride {
+  background: var(--stage);
+  color: #fff;
+
+  :focus-visible {
+    outline-color: #8fd4ec;
+  }
+}
+
+.lede {
+  max-width: 58ch;
+  margin-top: 16px;
+  font-size: 1.1875rem;
+  color: #c8d2f2;
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 264px) minmax(0, 300px) minmax(0, 1fr);
+  gap: clamp(28px, 4.5vw, 64px);
+  align-items: start;
+  margin-top: 40px;
+}
+
+.surface {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  figcaption {
+    width: 100%;
+    margin-top: 26px;
+  }
+
+  h3 {
+    font-size: 1.375rem;
+
+    a {
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+    }
+  }
+}
+
+.riderSlot,
+.dispatchSlot {
+  margin-top: 48px;
+}
+
+.detail {
+  margin-top: 4px;
+  font-size: 0.9375rem;
+  color: #a9b6e4;
+}
+
+.built {
+  min-height: 6.2em;
+  margin-top: 12px;
+  animation: appear 0.35s ease-out;
+}
+
+.note {
+  margin-top: 24px;
+  font-size: 0.9375rem;
+  color: #a9b6e4;
+}
+
+@media (max-width: 1000px) {
+  .stage {
+    grid-template-columns: minmax(0, 264px) minmax(0, 300px);
+    justify-content: center;
+  }
+
+  .dispatchSlot {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto;
+  }
+
+  .built {
+    min-height: 0;
+  }
+}
+
+// One column. The figures dissolve so the rider's card can sit right above the
+// driver's phone, with the captions below both.
+@media (max-width: 640px) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 16px;
+    margin-top: 28px;
+  }
+
+  .surface {
+    display: contents;
+
+    figcaption {
+      margin-top: 12px;
+    }
+  }
+
+  .driverSlot > :first-child {
+    order: 1;
+  }
+
+  .driverSlot > figcaption {
+    order: 2;
+  }
+
+  .riderSlot > figcaption {
+    order: 3;
+  }
+
+  .dispatchSlot > :first-child {
+    order: 4;
+    margin-top: 28px;
+  }
+
+  .dispatchSlot > figcaption {
+    order: 5;
+  }
+
+  .built {
+    min-height: 4.8em;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}

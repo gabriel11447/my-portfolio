@@ -1,0 +1,237 @@
+// The palette starts from the first version of this site: navy, its lighter
+// blues, the red and the green. Day adds water and land, like a map at noon.
+:root {
+  color-scheme: light dark;
+
+  --navy: #0e1647;
+  --navy-2: #1d2766;
+  --navy-3: #243189;
+  --mist: #dde3f0;
+  --red: #e51c44;
+  --green: #32bd50;
+  --red-deep: #d1153a;
+  --hot-2: #0e1647;
+  --stage: #0e1647;
+
+  --ink: #0e1647;
+  --ink-soft: #3f4a7d;
+  --paper: #ffffff;
+  --line: #ccd5e8;
+  --link: #2b44d8;
+
+  --sea: #8fd4ec;
+  --sea-deep: #66bcdb;
+  --land: #f3f6fb;
+  --land-edge: #b9c6de;
+  --park: #a6dba0;
+  --park-edge: #6fb877;
+  --tree: #45a35d;
+  --tree-lit: #63bd74;
+  --route: #2b44d8;
+  --route-case: #ffffff;
+
+  --roof: #ffffff;
+  --wall-lit: #d5def0;
+  --wall-dark: #a9b8da;
+  --glass: #8fa3cf;
+  --shade: rgb(14 22 71 / 0.16);
+
+  --gutter: max(5vw, 20px);
+  --column: 1180px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #eaeefa;
+    --ink-soft: #aab6dc;
+    --paper: #121b54;
+    --line: #2f3c8d;
+    --link: #a9bbff;
+
+    --sea: #0e1647;
+    --sea-deep: #0a1038;
+    --land: #1c2769;
+    --land-edge: #131b50;
+    --park: #1c4f5a;
+    --park-edge: #143b48;
+    --tree: #2a7d62;
+    --tree-lit: #379673;
+    --route: #eaeefa;
+    --route-case: #3a50e6;
+    --hot-2: #2b44d8;
+    --stage: #090e33;
+
+    --roof: #4355b8;
+    --wall-lit: #303f9b;
+    --wall-dark: #222e7c;
+    --glass: #ffe3a1;
+    --shade: rgb(4 7 30 / 0.4);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    400 1.0625rem/1.55 var(--font-overpass),
+    "Overpass",
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--column) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.band {
+  padding-block: clamp(104px, 9vw, 128px) clamp(64px, 9vw, 128px);
+}
+
+.lede {
+  max-width: 60ch;
+  margin-top: 16px;
+  font-size: 1.1875rem;
+  color: var(--ink-soft);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 22px 8px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+
+  &:hover {
+    background: var(--ink);
+    color: var(--sea);
+  }
+}
+
+.buttonSolid {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+
+  &:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+  }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 30;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  transform: translateY(-80px);
+
+  &:focus {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,34 +1,42 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Gabriel de Carvalho, portfolio
 
-## Getting Started
+My résumé as a ride: an illustrated city, a playable trip across the three apps I work on, what I
+shipped recently, how I got here, and a round of "Who's that Pokémon?".
 
-First, run the development server:
+Live at [gabriel11447.vercel.app](https://gabriel11447.vercel.app/).
+
+## Run it
+
+Needs Node 22.
 
 ```bash
-npm run dev
-# or
+yarn
 yarn dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`yarn build` makes the production build and `yarn lint` checks the code.
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+## Change the content
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+Most of the words live in `src/data`. Section intros and the "Also on my map" drawings
+(`Likes.tsx`) are in `src/components`:
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+| File          | What it holds                                                 |
+| ------------- | ------------------------------------------------------------- |
+| `profile.ts`  | Name, role, links, and the sections shown in the navigation   |
+| `shipped.ts`  | "Just shipped". Mark an item `hot` to show it as a large card |
+| `reach.ts`    | Languages, live or in progress                                |
+| `career.ts`   | The timeline and the tools list                               |
+| `projects.ts` | Side projects                                                 |
+| `ride.ts`     | The steps of the playable trip and what each one points out   |
 
-## Learn More
+This repository and the site are public. Only add work that has been released, described the way a
+user would see it: no client names, internal services or unreleased features.
 
-To learn more about Next.js, take a look at the following resources:
+## Built with
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Next.js, React, TypeScript and Sass. No UI or animation libraries: the city, the maps and the
+phones are SVG and CSS. The Pokémon artwork is loaded from
+[PokeAPI](https://github.com/PokeAPI/sprites).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Pokémon and League of Legends belong to their owners. This is a personal site with no affiliation.

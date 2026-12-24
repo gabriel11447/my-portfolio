@@ -16,7 +16,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     name: "Oráculo",
-    body: "Look up any League of Legends player: matches, win rate and rank in every queue.",
+    body: "Look up any League of Legends player: matches, win rate and rank in every queue. I published it on Google Play.",
     stack: "React Native",
     image: oraculo,
     tone: "gold",

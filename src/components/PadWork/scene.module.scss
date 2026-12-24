@@ -84,6 +84,7 @@
 
 .breathe {
   animation: breathe 2.6s ease-in-out infinite alternate;
+  animation-play-state: var(--loops, running);
 }
 
 .limb {
@@ -200,6 +201,7 @@
 
 .ready {
   animation: ready 0.9s ease-in-out infinite alternate;
+  animation-play-state: var(--loops, running);
 }
 
 .away {

@@ -1,0 +1,280 @@
+.layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+// Ground --------------------------------------------------------------------------
+
+.shallows {
+  fill: var(--sea-deep);
+  opacity: 0.55;
+}
+
+.shore {
+  fill: var(--land-edge);
+}
+
+.land {
+  fill: var(--land);
+}
+
+.park {
+  fill: var(--park);
+}
+
+// Buildings -----------------------------------------------------------------------
+
+.shadow {
+  fill: var(--shade);
+}
+
+.roof {
+  fill: var(--roof);
+}
+
+.wallLit {
+  fill: var(--wall-lit);
+}
+
+.wallDark {
+  fill: var(--wall-dark);
+}
+
+.glass,
+.glassDark {
+  fill: var(--glass);
+}
+
+.glassDark {
+  opacity: 0.7;
+}
+
+.red {
+  --roof: #ff5a78;
+  --wall-lit: #e51c44;
+  --wall-dark: #b01234;
+  --glass: #ffc2cf;
+}
+
+.blue {
+  --roof: #5b70ef;
+  --wall-lit: #2b44d8;
+  --wall-dark: #1f31a6;
+  --glass: #c6d0ff;
+}
+
+.tree {
+  fill: var(--tree);
+}
+
+.treeLit {
+  fill: var(--tree-lit);
+}
+
+.rise {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: rise 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) calc(var(--wave) * 60ms) backwards;
+}
+
+.landmark {
+  transition: transform 0.3s cubic-bezier(0.3, 1.8, 0.5, 1);
+
+  &[data-active="true"] {
+    transform: translateY(-9px);
+  }
+}
+
+// Landmark inks -------------------------------------------------------------------
+
+.water {
+  fill: #cfeaf5;
+}
+
+.green {
+  fill: #a6dba0;
+}
+
+.white {
+  fill: #fff;
+}
+
+.redInk {
+  fill: #e51c44;
+}
+
+.blueInk {
+  fill: #2b44d8;
+}
+
+.navyInk {
+  fill: #0e1647;
+}
+
+.window,
+.beacon {
+  fill: #ffc94d;
+}
+
+.rib {
+  fill: #0e1647;
+  opacity: 0.22;
+}
+
+.canvas {
+  fill: #dde3f0;
+}
+
+.trip,
+.mast,
+.rope {
+  fill: none;
+  stroke: #2b44d8;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.stop {
+  fill: #e51c44;
+  stroke: #fff;
+  stroke-width: 2.5;
+}
+
+.mast {
+  stroke: #7f8ca8;
+  stroke-width: 3;
+}
+
+.rope {
+  stroke-width: 1.8;
+
+  &[data-rope="1"] {
+    stroke: #fff;
+  }
+
+  &[data-rope="2"] {
+    stroke: #ff5a78;
+  }
+}
+
+// What moves ----------------------------------------------------------------------
+
+.route path,
+.ghost {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  animation: draw 0.7s cubic-bezier(0.5, 0, 0.2, 1) both;
+}
+
+.routeCase {
+  stroke: var(--route-case);
+  stroke-width: 18;
+}
+
+.routeLine,
+.ghost {
+  stroke: var(--route);
+  stroke-width: 10;
+}
+
+// Where a building hides the route, it still shows through.
+.ghost {
+  opacity: 0.4;
+}
+
+.puck {
+  offset-path: var(--path);
+  offset-rotate: 0deg;
+  offset-distance: 0%;
+
+  &[data-going="true"] {
+    animation: drive 0.85s cubic-bezier(0.5, 0, 0.3, 1) both;
+  }
+}
+
+.pulse,
+.car {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.pulse {
+  width: 2.8cqw;
+  height: 1.6cqw;
+  margin: -0.8cqw 0 0 -1.4cqw;
+  border-radius: 50%;
+  background: #e51c44;
+  animation: pulse 2.2s ease-out infinite;
+  animation-play-state: var(--loops, running);
+}
+
+.car {
+  width: 2.6cqw;
+  height: 2.6cqw;
+  margin: -1.3cqw 0 0 -1.3cqw;
+  animation: cruise linear infinite;
+  animation-play-state: var(--loops, running);
+}
+
+@keyframes rise {
+  from {
+    transform: scale(0.2, 0);
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes drive {
+  to {
+    offset-distance: 100%;
+  }
+}
+
+@keyframes pulse {
+  from {
+    transform: scale(0.8);
+    opacity: 0.6;
+  }
+  70%,
+  to {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+@keyframes cruise {
+  0% {
+    translate: var(--from);
+    opacity: 0;
+  }
+  5%,
+  95% {
+    opacity: 1;
+  }
+  100% {
+    translate: var(--to);
+    opacity: 0;
+  }
+}
+
+// Without animations the cars would all pile up in one corner.
+@media (prefers-reduced-motion: reduce) {
+  .car,
+  .pulse {
+    display: none;
+  }
+}

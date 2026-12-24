@@ -1,6 +1,8 @@
+import { Box, Flat, iso, Stand, Tree } from "@/components/Iso";
+import ink from "@/components/Iso/Iso.module.scss";
 import { polygon } from "@/lib/iso";
 import styles from "./Islands.module.scss";
-import { Box, Flat, Island, iso, Stand, Tree } from "./parts";
+import { Island } from "./parts";
 
 /** A sword waiting in its stone, in a forest clearing. */
 export function Glade() {
@@ -56,10 +58,10 @@ function Plate({
       }),
     );
   return (
-    <g className={styles[tone]}>
-      <polygon points={rim(x)} className={styles.dark} />
-      <polygon points={rim(x + 0.06)} className={styles.dark} />
-      <polygon points={rim(x + 0.12)} className={styles.lit} />
+    <g className={ink[tone]}>
+      <polygon points={rim(x)} className={ink.dark} />
+      <polygon points={rim(x + 0.06)} className={ink.dark} />
+      <polygon points={rim(x + 0.12)} className={ink.lit} />
     </g>
   );
 }
@@ -211,7 +213,7 @@ export function DogPark() {
       />
 
       <Stand at={[2.95, 2.75]} scale={0.62}>
-        <ellipse cx="6" cy="0" rx="62" ry="17" className={styles.shade} />
+        <ellipse cx="6" cy="0" rx="62" ry="17" className={ink.shade} />
         <path d="M-50 2C-52 -34 -30 -52 0 -52S52 -34 50 2C30 12 -30 12 -50 2Z" fill="#e8a254" />
         <path d="M-20 7C-20 -20 -12 -34 0 -34S20 -20 20 7Z" fill="#fff4e2" />
         <path d="M-28 -52Q0 -36 28 -52L30 -42Q0 -26 -30 -42Z" fill="#e51c44" />
@@ -241,7 +243,7 @@ export function DogPark() {
         </g>
       </Stand>
       <Stand at={[1.75, 3.45]}>
-        <ellipse cx="2" cy="1" rx="10" ry="4" className={styles.shade} />
+        <ellipse cx="2" cy="1" rx="10" ry="4" className={ink.shade} />
         <circle cy="-7" r="8" fill="#e51c44" />
         <path d="M-6 -12Q0 -5 7 -9" stroke="#fff" strokeWidth="2" fill="none" />
       </Stand>
@@ -406,7 +408,7 @@ export function House() {
       <Tree at={[0.45, 3.1]} scale={0.8} />
 
       <Stand at={[1.9, 3.5]} scale={0.74}>
-        <ellipse rx="14" ry="6" className={styles.shade} />
+        <ellipse rx="14" ry="6" className={ink.shade} />
         <g className={styles.lean}>
           <path
             d="M0 0C-4 -16 -28 -32 -28 -60A28 28 0 1 1 28 -60C28 -32 4 -16 0 0Z"
@@ -416,7 +418,7 @@ export function House() {
         </g>
       </Stand>
       <Stand at={[2.6, 3.3]} scale={0.7}>
-        <ellipse rx="14" ry="6" className={styles.shade} />
+        <ellipse rx="14" ry="6" className={ink.shade} />
         <g className={styles.leanBack}>
           <path
             d="M0 0C-4 -16 -28 -32 -28 -60A28 28 0 1 1 28 -60C28 -32 4 -16 0 0Z"

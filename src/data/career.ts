@@ -19,8 +19,8 @@ export const careerStops: CareerStop[] = [
   },
   {
     when: "Nov 2022",
-    title: "First commit at Driver Systems",
-    body: "The original rider app, in React Native: booking, payments and live tracking.",
+    title: "The first rider app",
+    body: "My first commit on the rideshare platform: the original rider app, in React Native, with booking, payments and live tracking.",
     figure: "725",
     unit: "commits",
   },

@@ -53,7 +53,7 @@ export function bell() {
   });
 }
 
-// The trainer's voice is a few takes of each strike, made with PyThaiTTS (Apache 2.0).
+// The trainer's voice is a few takes of each strike, made with ElevenLabs.
 // Nobody shouts a word the same way twice, so no take plays twice in a row. They load
 // the first time a sound is wanted.
 const TAKES = [1, 2, 3];

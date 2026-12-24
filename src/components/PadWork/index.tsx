@@ -249,11 +249,19 @@ export default function PadWork() {
             </button>
           ))}
         </div>
-        {playing && (
-          <button type="button" className={styles.stop} onClick={stop}>
-            {words.stop}
-          </button>
-        )}
+        <div className={styles.foot}>
+          {playing && (
+            <button type="button" onClick={stop}>
+              {words.stop}
+            </button>
+          )}
+          <p>
+            {words.voice}{" "}
+            <a href="https://elevenlabs.io" target="_blank" rel="noreferrer">
+              elevenlabs.io
+            </a>
+          </p>
+        </div>
       </div>
     </section>
   );

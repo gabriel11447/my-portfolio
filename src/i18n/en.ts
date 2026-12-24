@@ -352,6 +352,7 @@ export const en = {
     sound: { on: "Voice and sound on", off: "Voice and sound off" },
     pace: { slow: "Slow pace on", normal: "Slow pace off" },
     stop: "Stop the round",
+    voice: "Voice:",
     handsUp: "Hands up.",
     landed: "landed",
     inARow: "in a row",
